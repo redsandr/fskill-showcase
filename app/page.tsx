@@ -2,10 +2,13 @@
 
 import Link from "next/link";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import { ArrowRight, ArrowUpRight, Check, Minus, Plus, SealCheck, WarningCircle } from "@phosphor-icons/react";
 import { FinanceConversation } from "./finance-conversation";
 import { BrandLink, HeroAtmosphere, MotionText } from "./motion-presentation";
 import { SiteHeader } from "./site-header";
 import { InstallLink } from "./install-link";
+import { FinanceCaseMap } from "./review-map";
+import { HeroObject } from "./hero-object";
 import { TypingAnimation } from "../components/ui/typing-animation";
 import { useEffect, useRef, useState } from "react";
 import type { FocusEvent, PointerEvent, ReactNode } from "react";
@@ -59,7 +62,6 @@ const installOptions = [
   { id: "claude-code", label: "Claude Code", description: "Install the skill for Claude Code.", featured: true },
   { id: "codex", label: "Codex", description: "Install the skill for Codex.", featured: true },
   { id: "antigravity", label: "Antigravity", description: "Install the skill for Antigravity.", featured: true },
-  { id: "chatgpt", label: "ChatGPT", description: "Create a ZIP to upload in ChatGPT settings.", featured: false },
   { id: "cursor", label: "Cursor", description: "Install the skill for Cursor.", featured: false },
   { id: "opencode", label: "OpenCode", description: "Install the skill for OpenCode.", featured: false },
   { id: "gemini-cli", label: "Gemini CLI", description: "Install the skill for Gemini CLI.", featured: false },
@@ -70,6 +72,7 @@ function FloatingNavigation() {
   const linksRef = useRef<HTMLDivElement>(null);
   const [highlight, setHighlight] = useState<Readonly<{ x: number; width: number }> | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const reducedMotion = useReducedMotion();
 
   function moveHighlight(event: PointerEvent<HTMLAnchorElement> | FocusEvent<HTMLAnchorElement>) {
     const container = linksRef.current;
@@ -117,13 +120,39 @@ function FloatingNavigation() {
         >
           {mobileMenuOpen ? "Close" : "Menu"}
         </button>
-        <div className="mobile-menu" id="mobile-navigation" hidden={!mobileMenuOpen}>
-          <a href="#demos" onClick={() => setMobileMenuOpen(false)}>Try the review</a>
-          <a href="#stories" onClick={() => setMobileMenuOpen(false)}>Finance workflows</a>
-          <a href="#workflow" onClick={() => setMobileMenuOpen(false)}>Review process</a>
-          <a href="#install" onClick={() => setMobileMenuOpen(false)}>Installation</a>
-          <a href="https://github.com/redsandr/fskill" target="_blank" rel="noreferrer">GitHub</a>
-        </div>
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              key="mobile-menu"
+              className="mobile-menu"
+              id="mobile-navigation"
+              initial={reducedMotion ? false : { opacity: 0, y: -10, scale: .96, filter: "blur(8px)" }}
+              animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+              exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -8, scale: .98, filter: "blur(6px)" }}
+              transition={{ duration: reducedMotion ? 0 : .32, ease: [0.16, 1, 0.3, 1] }}
+            >
+              {[
+                ["Try the review", "#demos"],
+                ["Finance workflows", "#stories"],
+                ["Review process", "#workflow"],
+                ["Installation", "#install"],
+              ].map(([label, href], index) => (
+                <motion.a
+                  key={href}
+                  href={href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  initial={reducedMotion ? false : { opacity: 0, x: 12 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: reducedMotion ? 0 : .35, delay: reducedMotion ? 0 : .05 + index * .05, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  {label}
+                  <ArrowRight size={16} aria-hidden="true" />
+                </motion.a>
+              ))}
+              <a href="https://github.com/redsandr/fskill" target="_blank" rel="noreferrer">GitHub<ArrowUpRight size={16} aria-hidden="true" /></a>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </nav>
     </SiteHeader>
   );
@@ -133,7 +162,9 @@ function Hero() {
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
       <HeroAtmosphere />
+      <HeroObject />
       <h1 id="hero-title" className="hero-title"><span className="hero-title-copy">Every Number Traceable</span><TypingAnimation aria-hidden="true" className="hero-title-typing" typeSpeed={38} startOnView={false} blinkCursor={false}>Every Number Traceable</TypingAnimation></h1>
+      <svg className="hero-trace" viewBox="0 0 600 28" aria-hidden="true" focusable="false"><path className="hero-trace-line" d="M6 18 C 110 6, 210 26, 320 15 S 520 6, 590 14" /><circle className="hero-trace-dot" cx="590" cy="14" r="5" /></svg>
       <MotionText as="p" mode="wipe" delay={.28}>Give an AI agent a finance task and its source files. Fskill guides it to trace findings, verify evidence, and prepare proposed corrections for your review.</MotionText>
       <div className="hero-actions"><InstallLink className="button button-light" href="#install">Install</InstallLink><a className="button hero-demo-link" href="#demos">Try Fskill</a></div>
     </section>
@@ -179,20 +210,20 @@ function SourceDemo({ active }: Readonly<{ active: number }>) {
 
 function AskbossDemo({ active }: Readonly<{ active: number }>) {
   if (active === 0) return <div className="task-demo"><div className="mini-ledger-head"><span>November close · draft tasks</span><span>NOT APPROVED</span></div>{["Reconcile bank activity", "Review open invoices", "Check branch balances"].map((task) => <div className="task-row" key={task}><span className="empty-check" />{task}<small>Proposed</small></div>)}</div>;
-  if (active === 1) return <div className="task-demo"><div className="mini-ledger-head"><span>Your edited list</span><span>3 ACTIVE TASKS</span></div><div className="task-row"><span className="checked-box">✓</span>Reconcile bank activity<small>Kept</small></div><div className="task-row"><span className="checked-box">✓</span>Review open invoices<small>Kept</small></div><div className="task-row task-dropped"><span className="minus-box">−</span>Check branch balances<small>Dropped</small></div><div className="task-row"><span className="plus-box">+</span>Review petty cash receipts<small>Added</small></div></div>;
-  return <div className="task-demo"><div className="mini-ledger-head"><span>November close · approved list</span><span className="green-label">APPROVED</span></div>{["Reconcile bank activity", "Review open invoices", "Review petty cash receipts"].map((task) => <div className="task-row" key={task}><span className="checked-box">✓</span>{task}<small>Ready</small></div>)}<div className="source-confirm"><span>✓</span> Only approved tasks proceed.</div></div>;
+  if (active === 1) return <div className="task-demo"><div className="mini-ledger-head"><span>Your edited list</span><span>3 ACTIVE TASKS</span></div><div className="task-row"><span className="checked-box"><Check size={12} weight="bold" aria-hidden="true" /></span>Reconcile bank activity<small>Kept</small></div><div className="task-row"><span className="checked-box"><Check size={12} weight="bold" aria-hidden="true" /></span>Review open invoices<small>Kept</small></div><div className="task-row task-dropped"><span className="minus-box"><Minus size={12} weight="bold" aria-hidden="true" /></span>Check branch balances<small>Dropped</small></div><div className="task-row"><span className="plus-box"><Plus size={12} weight="bold" aria-hidden="true" /></span>Review petty cash receipts<small>Added</small></div></div>;
+  return <div className="task-demo"><div className="mini-ledger-head"><span>November close · approved list</span><span className="green-label">APPROVED</span></div>{["Reconcile bank activity", "Review open invoices", "Review petty cash receipts"].map((task) => <div className="task-row" key={task}><span className="checked-box"><Check size={12} weight="bold" aria-hidden="true" /></span>{task}<small>Ready</small></div>)}<div className="source-confirm"><span><Check size={12} weight="bold" aria-hidden="true" /></span> Only approved tasks proceed.</div></div>;
 }
 
 function MigrationDemo({ active }: Readonly<{ active: number }>) {
   if (active === 0) return <div className="compare-demo"><div className="mini-ledger-head"><span>Branch totals · February</span></div><div className="compare-head"><span>Branch</span><span>Old file</span><span>New file</span></div>{[["North", "Compared", "Matches"], ["South", "Compared", "Difference"], ["East", "Compared", "Matches"]].map(([branch, oldValue, newValue]) => <div className="compare-row" key={branch}><span>{branch}</span><span>{oldValue}</span><span className={newValue === "Difference" ? "difference-value" : ""}>{newValue}</span></div>)}</div>;
   if (active === 1) return <div className="source-inspector"><span className="micro-label">DIFFERENCE FOUND · SOUTH BRANCH</span><strong>February sales</strong><div className="migration-difference"><span>Difference in new workbook</span><b>Rp4,330,500</b></div><div className="difference-callout">A sale dated 14 February is missing from the new file.</div></div>;
-  return <div className="task-demo"><div className="mini-ledger-head"><span>Migration finish line</span><span>REVIEW</span></div><div className="finish-line"><strong>6</strong><span>branch and period totals to compare</span></div><div className="finish-line"><strong>5 / 6</strong><span>match the old workbook so far</span></div><div className="source-confirm"><span>!</span> One difference remains for review.</div></div>;
+  return <div className="task-demo"><div className="mini-ledger-head"><span>Migration finish line</span><span>REVIEW</span></div><div className="finish-line"><strong>6</strong><span>branch and period totals to compare</span></div><div className="finish-line"><strong>5 / 6</strong><span>match the old workbook so far</span></div><div className="source-confirm"><span><WarningCircle size={14} weight="bold" aria-hidden="true" /></span> One difference remains for review.</div></div>;
 }
 
 function DuplicateDemo({ active }: Readonly<{ active: number }>) {
   if (active === 0) return <div className="duplicate-demo"><div className="mini-ledger-head"><span>Sales ledger · May 14</span><span>2 MATCHES</span></div><div className="duplicate-row"><b>JU-0302</b><span>Branch sale</span><strong>Rp5,760,000</strong><small>Ledger row 42</small></div><div className="duplicate-row duplicate-mark"><b>JU-0303</b><span>Branch sale</span><strong>Rp5,760,000</strong><small>Ledger row 57</small></div><div className="duplicate-callout">Same date, description, and amount.</div></div>;
   if (active === 1) return <div className="mini-journal"><div className="mini-ledger-head"><span>Proposed reversal</span><span>PREVIEW ONLY</span></div><p>Reversal proposed for the second matching journal.</p><div className="migration-difference"><span>Original journal</span><b>JU-0302</b></div><div className="migration-difference"><span>Matching entry</span><b>JU-0303</b></div><div className="preview-amount"><strong>Rp5,760,000</strong><span>Amount from the matched entries</span></div><div className="wait-review">No changes applied</div></div>;
-  return <div className="task-demo approval-demo"><span className="approval-large">▣</span><span className="micro-label">PROPOSED REVERSAL</span><h3>Waiting for finance review</h3><p>Review both source journals and the proposed effect before approving.</p><div className="approval-tag">NOT APPLIED</div></div>;
+  return <div className="task-demo approval-demo"><span className="approval-large"><SealCheck size={30} weight="duotone" aria-hidden="true" /></span><span className="micro-label">PROPOSED REVERSAL</span><h3>Waiting for finance review</h3><p>Review both source journals and the proposed effect before approving.</p><div className="approval-tag">NOT APPLIED</div></div>;
 }
 
 function DemoSurface({ kind, active }: Readonly<{ kind: StoryKind; active: number }>) {
@@ -287,19 +318,6 @@ const demoTitles: Readonly<Record<StoryKind, string>> = {
   duplicate: "Duplicate sale review",
 };
 
-const mapNodes: readonly Readonly<{
-  slug: string;
-  label: string;
-  title: string;
-  detail: string;
-}>[] = [
-  { slug: "source-records", label: "SOURCE", title: "Cash Log · row 18", detail: "Receipt KK-017 · Rp250,000" },
-  { slug: "missing-transaction", label: "DIFFERENCE", title: "No ledger match", detail: "Receipt found; entry is missing" },
-  { slug: "verification", label: "CHECK", title: "Figures compared", detail: "The source supports the finding" },
-  { slug: "correction-review", label: "PREVIEW", title: "Proposed journal", detail: "Preview only · not applied" },
-  { slug: "approval", label: "YOUR REVIEW", title: "Approval required", detail: "The books stay unchanged" },
-];
-
 const storyChoices: Readonly<Record<StoryKind, string>> = {
   trace: "Missing receipt",
   askboss: "Month-end close",
@@ -355,37 +373,31 @@ function WorkflowExplorer() {
   );
 }
 
-function FinanceCaseMap() {
-  const { ref, active, reduced, visible: entered, paused, select, toggle } = useDemoPlayback(mapNodes.length, 5000);
-  const selected = mapNodes[active];
-
-  return (
-    <section className={`case-map-section${entered ? " has-entered" : ""}`} id="workflow" aria-labelledby="case-map-title">
-      <motion.div className="case-map-intro" initial={false} animate={entered && !reduced ? { y: [8, 0] } : { y: 0 }} transition={{ duration: .45 }}>
-        <MotionText as="h2" id="case-map-title" mode="words">Step away from the rows.</MotionText>
-        <MotionText as="p" mode="wipe" delay={.14}>Take a breather. Fskill prepares the review; nothing changes until you approve it.</MotionText>
-      </motion.div>
-      <div ref={ref} className="review-map">
-        <div className="review-map-tabs" role="group" aria-label="Review stages">
-          {mapNodes.map((node, index) => <button key={node.slug} type="button" aria-pressed={selected.slug === node.slug} onClick={() => select(index)}>{selected.slug === node.slug && <motion.span className="stage-slider" aria-hidden="true" layoutId={reduced ? undefined : "review-map-indicator"} transition={{ type: "spring", stiffness: 430, damping: 38 }} />}<span>{node.label.toLowerCase()}</span></button>)}{!reduced && <DemoPlaybackButton paused={paused} toggle={toggle} />}
-        </div>
-        <AnimatePresence initial={false} mode="wait">
-          <motion.article key={selected.slug} className="review-map-detail" initial={reduced ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : .18 }}>
-            <h3>{selected.title}</h3><p>{selected.detail}</p><Link href={"/features/" + selected.slug}>See the review</Link>
-          </motion.article>
-        </AnimatePresence>
-      </div>
-    </section>
-  );
-}
+const installMethods = [
+  { id: "npx", label: "npx", description: "One command, using Node.js. Installs only the skill." },
+  { id: "installer", label: "Installer", description: "Python installer. Keeps the install easy to update." },
+  { id: "zip", label: "ZIP upload", description: "No terminal. For ChatGPT and the Claude apps." },
+] as const;
+type InstallMethod = (typeof installMethods)[number]["id"];
 
 function InstallSection() {
   const reduced = useReducedMotion();
+  const [method, setMethod] = useState<InstallMethod>("npx");
   const [agent, setAgent] = useState<InstallAgent>("claude-code");
   const [moreAgents, setMoreAgents] = useState(false);
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "unavailable">("idle");
-  const commands = `git clone https://github.com/redsandr/fskill.git\ncd fskill\npython tools/install.py ${agent}`;
   const selectedOption = installOptions.find((option) => option.id === agent) ?? installOptions[0];
+  const selectedMethod = installMethods.find((item) => item.id === method) ?? installMethods[0];
+  const commands =
+    method === "npx"
+      ? `npx skills add redsandr/fskill -a ${agent} -g`
+      : `git clone https://github.com/redsandr/fskill.git\ncd fskill\npython tools/install.py ${agent}`;
+  const requirements =
+    method === "npx"
+      ? "Needs Node.js for this command. The Excel checks also need Python 3.10 or newer with openpyxl."
+      : method === "installer"
+        ? "Python 3.10 or newer. For Excel files, install openpyxl."
+        : "Turn on code execution in the workspace so the Excel checks can run.";
 
   async function copyCommands() {
     try {
@@ -398,20 +410,77 @@ function InstallSection() {
 
   return (
     <section className="install-section" id="install" aria-labelledby="install-title">
-      <div className="install-copy"><MotionText as="h2" id="install-title" mode="words">Choose your agent.</MotionText><MotionText as="p" mode="glide" delay={.14}>Select your agent to get the install commands.</MotionText></div>
+      <div className="install-copy">
+        <MotionText as="h2" id="install-title" mode="words">Choose how to install.</MotionText>
+        <MotionText as="p" mode="glide" delay={.14}>Pick the way that suits you. No developer tools are needed for the ZIP upload.</MotionText>
+      </div>
       <div className="install-picker">
-        <div id="agent-options" className="agent-options" role="group" aria-label="Choose an AI agent">
-          {installOptions.filter((option) => option.featured || moreAgents || option.id === agent).map((option) => <button type="button" key={option.id} aria-pressed={agent === option.id} aria-controls="install-instructions" className={agent === option.id ? "agent-option is-active" : "agent-option"} onClick={() => { setAgent(option.id); setCopyStatus("idle"); }}>{agent === option.id && <motion.span aria-hidden="true" className="agent-highlight" layoutId={reduced ? undefined : "selected-install-agent"} initial={false} transition={{ type: "spring", stiffness: 360, damping: 34 }} />}<span className="agent-label">{option.label}</span></button>)}
+        <div className="agent-options" role="group" aria-label="Install method">
+          {installMethods.map((item) => (
+            <button type="button" key={item.id} aria-pressed={method === item.id} aria-controls="install-instructions" className={method === item.id ? "agent-option is-active" : "agent-option"} onClick={() => { setMethod(item.id); setCopyStatus("idle"); }}>
+              {method === item.id && <motion.span aria-hidden="true" className="agent-highlight" layoutId={reduced ? undefined : "selected-install-method"} initial={false} transition={{ type: "spring", stiffness: 360, damping: 34 }} />}
+              <span className="agent-label">{item.label}</span>
+            </button>
+          ))}
         </div>
-        <button className="more-agents" type="button" aria-expanded={moreAgents} aria-controls="agent-options" onClick={() => setMoreAgents((open) => !open)}>{moreAgents ? "Show fewer agents" : "More agents"}</button>
-        <motion.div key={agent} initial={reduced ? false : { opacity: .6, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduced ? 0 : .2 }} className="install-instructions" id="install-instructions" role="region" aria-label={`${selectedOption.label} installation instructions`}>
-          <div className="install-instructions-head"><strong>{selectedOption.label}</strong><span>{selectedOption.description}</span></div>
-          {agent === "chatgpt" ? <p className="install-note">The installer creates a ZIP file. Upload it from ChatGPT’s Skills settings.</p> : null}
-          <pre><code>{commands}</code></pre><p className="install-note install-requirements">Python 3.10 or newer. For Excel files, install openpyxl.</p>
-          <button className="copy-command" type="button" onClick={copyCommands}>{copyStatus === "copied" ? "Copied" : copyStatus === "unavailable" ? "Copy unavailable in this browser" : "Copy install commands"}</button>
+        {method !== "zip" && (
+          <>
+            <div id="agent-options" className="agent-options" role="group" aria-label="Choose an AI agent">
+              {installOptions.filter((option) => option.featured || moreAgents || option.id === agent).map((option) => <button type="button" key={option.id} aria-pressed={agent === option.id} className={agent === option.id ? "agent-option is-active" : "agent-option"} onClick={() => { setAgent(option.id); setCopyStatus("idle"); }}>{agent === option.id && <motion.span aria-hidden="true" className="agent-highlight" layoutId={reduced ? undefined : "selected-install-agent"} initial={false} transition={{ type: "spring", stiffness: 360, damping: 34 }} />}<span className="agent-label">{option.label}</span></button>)}
+            </div>
+            <button className="more-agents" type="button" aria-expanded={moreAgents} aria-controls="agent-options" onClick={() => setMoreAgents((open) => !open)}>{moreAgents ? "Show fewer agents" : "More agents"}</button>
+          </>
+        )}
+        <motion.div key={method + agent} initial={reduced ? false : { opacity: .6, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduced ? 0 : .2 }} className="install-instructions" id="install-instructions" role="region" aria-label={`${selectedMethod.label} installation instructions`}>
+          {method === "zip" ? (
+            <>
+              <div className="install-instructions-head"><strong>ZIP upload</strong><span>{selectedMethod.description}</span></div>
+              <ol className="zip-steps">
+                <li>Download the latest <code>fskill-&lt;version&gt;.zip</code> from the release page.</li>
+                <li>In ChatGPT, open Skills, choose Create, then Upload from your computer.</li>
+                <li>In the Claude apps, open Settings, Capabilities, Skills, and upload the ZIP.</li>
+              </ol>
+              <a className="copy-command zip-release" href="https://github.com/redsandr/fskill/releases/latest" target="_blank" rel="noreferrer">Open the latest release</a>
+            </>
+          ) : (
+            <>
+              <div className="install-instructions-head"><strong>{selectedOption.label}</strong><span>{selectedOption.description}</span></div>
+              <pre><code>{commands}</code></pre>
+              <button className="copy-command" type="button" onClick={copyCommands}>{copyStatus === "copied" ? "Copied" : copyStatus === "unavailable" ? "Copy unavailable in this browser" : "Copy install commands"}</button>
+            </>
+          )}
+          <p className="install-note install-requirements">{requirements}</p>
         </motion.div>
       </div>
       <a className="install-release-link" href="https://github.com/redsandr/fskill/blob/main/docs/installation.md" target="_blank" rel="noreferrer">Read the installation guide</a>
+    </section>
+  );
+}
+
+const teamRoles = [
+  { role: "Accountant", line: "Find the entry behind a difference, open its source row, and prepare a correction for review. Nothing is posted until you approve it." },
+  { role: "Tax reviewer", line: "See which transactions may carry tax and which documents to collect. Fskill flags the question for your tax consultant and does not decide rates or treatment." },
+  { role: "Finance", line: "Decide which corrections go ahead, set the close deadlines, and approve the switch to a new workbook once the totals match." },
+  { role: "Auditor", line: "Check that each figure in a summary traces to a source, that source files were left unchanged, and that every decision has a named approver." },
+  { role: "Analyst", line: "Compare periods and branches, explain the variances with source rows, and test whether a forecast holds up against history." },
+] as const;
+
+function FinanceTeams() {
+  const reduced = useReducedMotion();
+  return (
+    <section className="team-section" id="teams" aria-labelledby="team-title">
+      <div className="team-intro">
+        <MotionText as="h2" id="team-title" mode="words">Made for the people who check the numbers.</MotionText>
+        <MotionText as="p" mode="glide" delay={.14}>The agent prepares and traces. Each role decides what happens next.</MotionText>
+      </div>
+      <ul className="team-roles">
+        {teamRoles.map((item, index) => (
+          <motion.li key={item.role} className="team-role" initial={reduced ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .4 }} transition={{ duration: .55, delay: index * .08, ease: [0.16, 1, 0.3, 1] }}>
+            <h3><span className="accent-serif">{item.role}</span></h3>
+            <p>{item.line}</p>
+          </motion.li>
+        ))}
+      </ul>
     </section>
   );
 }
@@ -420,8 +489,9 @@ function SiteFooter() {
   return (
     <footer className="site-footer">
       <Link className="wordmark footer-wordmark" href="#top" aria-label="Fskill home">fskill</Link>
-      <div className="footer-links"><a href="#demos">Finance workflows</a><a href="#install">Install</a><a href="https://github.com/redsandr/fskill" target="_blank" rel="noreferrer">GitHub</a></div>
+      <div className="footer-links"><a href="#demos">Finance workflows</a><a href="#teams">Teams</a><a href="#install">Install</a><a href="https://github.com/redsandr/fskill" target="_blank" rel="noreferrer">GitHub</a></div>
       <span className="footer-note">A finance workflow skill for AI agents.</span>
+      <div className="footer-mega" aria-hidden="true">fskill</div>
     </footer>
   );
 }
@@ -429,12 +499,14 @@ function SiteFooter() {
 export default function Home() {
   return (
     <main>
+      <div className="grain" aria-hidden="true" />
       <FloatingNavigation />
       <Hero />
       <FinanceConversation />
       <WhatsNew />
       <WorkflowExplorer />
       <FinanceCaseMap />
+      <FinanceTeams />
       <InstallSection />
       <SiteFooter />
     </main>
