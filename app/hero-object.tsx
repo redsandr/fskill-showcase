@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
+import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
+import { useReducedMotion } from "./use-reduced-motion";
 import type { PointerEvent as ReactPointerEvent } from "react";
 
 const plates = [0, 1, 2, 3, 4, 5];
@@ -28,7 +29,7 @@ export function HeroObject() {
   return (
     <div className="hero-object" onPointerMove={reduced ? undefined : onMove} onPointerLeave={onLeave} aria-hidden="true">
       <div className="ho-float">
-        <motion.div className="ho-scene" style={reduced ? undefined : { rotateX, rotateY }}>
+        <motion.div className="ho-scene" style={reduced ? { rotateX: 0, rotateY: 0 } : { rotateX, rotateY }}>
           {plates.map((index) => (
             <span key={index} className="ho-plate" style={{ transform: `translateZ(${index * 12 - 30}px)`, filter: `brightness(${0.7 + index * 0.08})` }} />
           ))}

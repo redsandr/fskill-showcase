@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { useReducedMotion } from "./use-reduced-motion";
 import { useEffect, useRef, useState } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
 import type { Icon as PhosphorIcon } from "@phosphor-icons/react";
@@ -70,7 +71,7 @@ function WorkbookEvidence({ preview, approved, reviewing, pulse, reduced }: Read
   approved: boolean;
   reviewing: boolean;
   pulse: number;
-  reduced: boolean | null;
+  reduced: boolean;
 }>) {
   return (
     <div className="workbook-proof">
@@ -211,6 +212,7 @@ function DesktopDemo() {
       <motion.div
         className="fs-window"
         initial={reduced ? false : { opacity: 0, y: 48, scale: .95, rotateX: 10 }}
+        animate={reduced ? { opacity: 1, y: 0, scale: 1, rotateX: 0 } : undefined}
         whileInView={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
         viewport={{ once: true, amount: .2 }}
         transition={{ duration: reduced ? 0 : 1.1, ease: [0.16, 1, 0.3, 1] }}

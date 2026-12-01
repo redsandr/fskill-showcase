@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
+import { useReducedMotion } from "./use-reduced-motion";
 import { useEffect, useRef, useState } from "react";
 import type { Icon as PhosphorIcon } from "@phosphor-icons/react";
 import { ArrowCounterClockwise, CaretRight, CheckSquare, Copy, FileText, PaperPlaneRight, Receipt, SealCheck, Table, X } from "@phosphor-icons/react";
@@ -87,7 +88,7 @@ export function MobileDemo() {
   return (
     <div className="ph-stage" ref={stageRef} aria-label="Fskill demo, phone layout">
       <span className="ph-halo" aria-hidden="true" />
-      <motion.div className="ph-device" style={reduced ? undefined : { rotateX: deviceRotate, scale: deviceScale, y: deviceLift }}>
+      <motion.div className="ph-device" style={reduced ? { rotateX: 0, scale: 1, y: 0 } : { rotateX: deviceRotate, scale: deviceScale, y: deviceLift }}>
         <div className="ph-screen">
           <div className="ph-statusbar" aria-hidden="true"><span>9:41</span><span className="ph-island" /><span className="ph-status-dots"><i /><i /><i /></span></div>
 

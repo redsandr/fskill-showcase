@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { useReducedMotion } from "../../use-reduced-motion";
 import { useState } from "react";
 import type { Icon as PhosphorIcon } from "@phosphor-icons/react";
 import { MagnifyingGlass, Scales, Eye } from "@phosphor-icons/react";
@@ -26,9 +27,10 @@ export function FeatureSteps({ steps }: Readonly<{ steps: readonly [string, stri
                 aria-pressed={selected}
                 onClick={() => setActive(index)}
                 initial={reduced ? false : { opacity: 0, y: 24 }}
+                animate={reduced ? { opacity: 1, y: 0 } : undefined}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: .5 }}
-                transition={{ duration: .55, delay: index * .09, ease: [0.16, 1, 0.3, 1] }}
+                transition={reduced ? { duration: 0 } : { duration: .55, delay: index * .09, ease: [0.16, 1, 0.3, 1] }}
                 whileHover={reduced ? undefined : { y: -3 }}
                 whileTap={reduced ? undefined : { scale: .98 }}
               >

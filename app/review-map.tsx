@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { useReducedMotion } from "./use-reduced-motion";
 import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 import type { Icon as PhosphorIcon } from "@phosphor-icons/react";
@@ -65,7 +66,9 @@ const interval = 4800;
 export function FinanceCaseMap() {
   const reduced = useReducedMotion();
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
+  // null = the visitor has not chosen; autoplay then follows the motion preference.
+  const [choice, setChoice] = useState<boolean | null>(null);
+  const playing = choice ?? !reduced;
   const [progressKey, setProgressKey] = useState(0);
   const [inView, setInView] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -81,10 +84,10 @@ export function FinanceCaseMap() {
   }, []);
 
   useEffect(() => {
-    if (reduced || paused || !inView) return;
+    if (!playing || !inView) return;
     const timer = window.setTimeout(() => setActive((index) => (index + 1) % stages.length), interval);
     return () => window.clearTimeout(timer);
-  }, [active, paused, reduced, inView, progressKey]);
+  }, [active, playing, inView, progressKey]);
 
   function select(index: number) {
     setActive(index);
@@ -155,9 +158,9 @@ export function FinanceCaseMap() {
               </dl>
               <div className="review-card-foot">
                 <Link className="fs-btn" href={"/features/" + stage.slug}>See the review<ArrowRight size={16} aria-hidden="true" /></Link>
-                <button type="button" className="fs-btn fs-btn-ghost" onClick={() => setPaused((value) => !value)} aria-pressed={paused}>
-                  {paused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
-                  {paused ? "Play" : "Pause"}
+                <button type="button" className="fs-btn fs-btn-ghost" onClick={() => setChoice(!playing)} aria-pressed={!playing}>
+                  {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
+                  {playing ? "Pause" : "Play"}
                 </button>
               </div>
             </motion.article>

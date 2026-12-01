@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useInView } from "motion/react";
+import { useReducedMotion } from "./use-reduced-motion";
 import { ArrowRight, ArrowUpRight, Check, Minus, Plus, SealCheck, WarningCircle } from "@phosphor-icons/react";
 import { FinanceConversation } from "./finance-conversation";
 import { BrandLink, HeroAtmosphere, MotionText } from "./motion-presentation";
@@ -246,7 +247,9 @@ function useDemoPlayback(count: number, interval: number) {
   const visible = useInView(ref, { amount: .3 });
   const reduced = useReducedMotion();
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
+  // null = the visitor has not chosen; autoplay then follows the motion preference.
+  const [choice, setChoice] = useState<boolean | null>(null);
+  const playing = choice ?? !reduced;
   const [tabVisible, setTabVisible] = useState(true);
 
   useEffect(() => {
@@ -257,16 +260,16 @@ function useDemoPlayback(count: number, interval: number) {
   }, []);
 
   useEffect(() => {
-    if (!visible || reduced || paused || !tabVisible) return;
+    if (!visible || !playing || !tabVisible) return;
     const timer = window.setTimeout(() => setActive((current) => (current + 1) % count), interval);
     return () => window.clearTimeout(timer);
-  }, [active, count, interval, paused, reduced, tabVisible, visible]);
+  }, [active, count, interval, playing, tabVisible, visible]);
 
   function select(index: number) {
-    setPaused(true);
+    setChoice(false);
     setActive(index);
   }
-  return { ref, active, reduced, visible, paused, select, toggle: () => setPaused((value) => !value) };
+  return { ref, active, reduced, visible, paused: !playing, select, toggle: () => setChoice(!playing) };
 }
 
 function DemoPlaybackButton({ paused, toggle }: Readonly<{ paused: boolean; toggle: () => void }>) {
@@ -298,7 +301,7 @@ function StorySection({ story }: Readonly<{ story: Story }>) {
         <Link className="text-link" href={`/features/${story.slug}`}>{story.linkLabel}</Link>
       </div>
       <div ref={ref} className={"story-demo story-demo-" + story.kind} id={`story-panel-${story.kind}`} role="region" aria-label={`${story.title} preview`}>
-        <div className="demo-window-heading"><strong>{demoTitles[story.kind]}</strong>{!reduced && <DemoPlaybackButton paused={paused} toggle={toggle} />}</div>
+        <div className="demo-window-heading"><strong>{demoTitles[story.kind]}</strong><DemoPlaybackButton paused={paused} toggle={toggle} /></div>
         <AnimatePresence initial={false} mode="wait"><motion.div key={active} className="demo-motion-stage" data-stage={active} initial={reduced ? false : { opacity: .25, y: story.kind === "askboss" ? 12 : 4, x: story.kind === "migration" ? 10 : 0 }} animate={{ opacity: 1, y: 0, x: 0 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : .29, ease: [0.16, 1, 0.3, 1] }}>{story.kind === "trace" ? <DemoSurface kind={story.kind} active={active} /> : <div className="trace-workspace"><div className="trace-finding"><h3>{story.steps[active]}</h3><p>{storyInsights[story.kind][active]}</p></div><DemoSurface kind={story.kind} active={active} /></div>}</motion.div></AnimatePresence>
       </div>
     </section>
@@ -475,7 +478,7 @@ function FinanceTeams() {
       </div>
       <ul className="team-roles">
         {teamRoles.map((item, index) => (
-          <motion.li key={item.role} className="team-role" initial={reduced ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .4 }} transition={{ duration: .55, delay: index * .08, ease: [0.16, 1, 0.3, 1] }}>
+          <motion.li key={item.role} className="team-role" initial={reduced ? false : { opacity: 0, y: 18 }} animate={reduced ? { opacity: 1, y: 0 } : undefined} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .4 }} transition={reduced ? { duration: 0 } : { duration: .55, delay: index * .08, ease: [0.16, 1, 0.3, 1] }}>
             <h3><span className="accent-serif">{item.role}</span></h3>
             <p>{item.line}</p>
           </motion.li>

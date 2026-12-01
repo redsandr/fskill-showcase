@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
+import { useReducedMotion } from "./use-reduced-motion";
 import type { ReactNode } from "react";
 
 type TextMode = "words" | "wipe" | "glide" | "soft";
@@ -70,7 +71,7 @@ export function HeroAtmosphere() {
   const { scrollY } = useScroll();
   const y = useTransform(scrollY, [0, 800], [0, 150]);
   const opacity = useTransform(scrollY, [0, 650, 900], [.68, .43, 0]);
-  return <motion.div className="hero-atmosphere" aria-hidden="true" style={reduced ? undefined : { y, opacity }} />;
+  return <motion.div className="hero-atmosphere" aria-hidden="true" style={reduced ? { y: 0, opacity: .68 } : { y, opacity }} />;
 }
 
 export function WorkflowList({ children }: Readonly<{ children: ReactNode }>) {
