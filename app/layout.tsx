@@ -3,6 +3,7 @@ import "./globals.css";
 import "lenis/dist/lenis.css";
 import { ShowcaseInteractions } from "./showcase-interactions";
 import { ScrollProgress } from "./scroll-progress";
+import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
   title: "Fskill — Every Number Traceable",
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body><ShowcaseInteractions /><ScrollProgress />{children}</body>
+      <body><ShowcaseInteractions /><ScrollProgress />{children}<Analytics /></body>
     </html>
   );
 }
