@@ -5,6 +5,7 @@ import { ShowcaseInteractions } from "./showcase-interactions";
 import { ScrollProgress } from "./scroll-progress";
 
 export const metadata: Metadata = {
+  verification: { google: "7jrOBb92lvXSaciVY1w7_gb8_LxdVFDrJeZQ9SUDh1E" },
   title: "Fskill — Every Number Traceable",
   description: "Trace finance findings to their source, review the evidence, and approve corrections before books change.",
 };
