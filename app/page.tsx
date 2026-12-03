@@ -12,7 +12,7 @@ import { FinanceCaseMap } from "./review-map";
 import { HeroObject } from "./hero-object";
 import { TypingAnimation } from "../components/ui/typing-animation";
 import { useEffect, useRef, useState } from "react";
-import { bakedRelease, fetchLatestRelease, type LatestRelease } from "./latest-release";
+import { bakedRelease, bakedReleases, fetchRecentReleases, type LatestRelease } from "./latest-release";
 import installAgents from "./install-agents.json";
 import type { FocusEvent, PointerEvent, ReactNode } from "react";
 
@@ -176,19 +176,32 @@ function Hero() {
 
 function WhatsNew() {
   const reduced = useReducedMotion();
-  const [release, setRelease] = useState<LatestRelease>(bakedRelease);
+  const [releases, setReleases] = useState<LatestRelease[]>([...bakedReleases]);
   useEffect(() => {
     const controller = new AbortController();
-    fetchLatestRelease(controller.signal).then((latest) => {
-      if (latest && (latest.version !== bakedRelease.version || latest.headline !== bakedRelease.headline)) setRelease(latest);
+    fetchRecentReleases(controller.signal).then((latest) => {
+      if (latest) setReleases(latest);
     });
     return () => controller.abort();
   }, []);
-  const detail = release.highlights.length ? release.highlights.join(". ") + "." : "Read what changed in this release.";
+  const newest = releases[0] ?? bakedRelease;
+  const detail = newest.highlights.length ? newest.highlights.join(". ") + "." : "Read what changed in this release.";
   return (
     <section className="whats-new" aria-label="What's new in Fskill">
-      <div className="release-marker"><span>WHAT’S NEW</span><span className="release-version">{release.version}</span></div>
-      <motion.div key={release.version} className="release-copy" whileInView={reduced ? undefined : { x: [-7, 0] }} viewport={{ once: true }} transition={{ duration: .4 }}><h2><a className="release-title" href={release.url} target="_blank" rel="noreferrer"><MotionText mode="words">{release.headline}</MotionText></a></h2><MotionText as="p" mode="glide" delay={.12}>{detail}</MotionText></motion.div>
+      <div className="release-marker"><span>WHAT’S NEW</span></div>
+      <motion.div key={newest.version} className="release-copy" whileInView={reduced ? undefined : { x: [-7, 0] }} viewport={{ once: true }} transition={{ duration: .4 }}>
+        <ol className="release-list">
+          {releases.map((release) => (
+            <li key={release.version}>
+              <a className="release-row" href={release.url} target="_blank" rel="noreferrer">
+                <span className="release-version">{release.version}</span>
+                <span className="release-headline">{release.headline}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+        <MotionText as="p" mode="glide" delay={.12}>{detail}</MotionText>
+      </motion.div>
     </section>
   );
 }

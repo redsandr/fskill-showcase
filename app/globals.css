@@ -1462,3 +1462,9 @@ html { scrollbar-color: #3a3145 var(--black); }
 .agent-select-label { display: grid; gap: 8px; margin-top: 10px; color: rgba(255,255,255,.72); font-size: .82rem; }
 .agent-select { width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid rgba(255,255,255,.22); border-radius: 9px; background: rgba(31,20,43,.8); color: #fff; font: inherit; font-size: .95rem; }
 .agent-select option { background: #1f142b; color: #fff; }
+
+.release-list { display: grid; gap: 2px; margin: 0 0 10px; padding: 0; list-style: none; }
+.release-row { display: flex; align-items: baseline; gap: 12px; padding: 4px 0; color: #e9e4f0; text-decoration: none; }
+.release-row .release-version { min-width: 4.2em; font: 500 .7rem var(--mono); color: #aaa4b0; }
+.release-row .release-headline { font-size: 1rem; font-weight: 570; letter-spacing: -.02em; text-decoration: underline; text-underline-offset: .2em; text-decoration-color: #8d72ba; }
+.release-row:hover .release-headline, .release-row:focus-visible .release-headline { color: var(--lavender); }

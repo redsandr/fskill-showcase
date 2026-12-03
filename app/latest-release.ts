@@ -1,4 +1,5 @@
 import baked from "./latest-release.json";
+import bakedList from "./releases.json";
 
 export type LatestRelease = Readonly<{
   version: string;
@@ -11,7 +12,11 @@ export type LatestRelease = Readonly<{
 // Written by scripts/fetch-release.mjs at build time, so the page has content before any request.
 export const bakedRelease: LatestRelease = baked;
 
+// The newest three releases, newest first, each linking to its GitHub release page.
+export const bakedReleases: readonly LatestRelease[] = bakedList;
+
 const API = "https://api.github.com/repos/redsandr/fskill/releases/latest";
+const LIST_API = "https://api.github.com/repos/redsandr/fskill/releases?per_page=5";
 
 type GitHubRelease = { tag_name?: string; html_url?: string; name?: string; body?: string; published_at?: string };
 
@@ -42,6 +47,24 @@ export async function fetchLatestRelease(signal?: AbortSignal): Promise<LatestRe
     if (!response.ok) return null;
     const release = parseRelease((await response.json()) as GitHubRelease);
     return release.version && release.headline ? release : null;
+  } catch {
+    return null;
+  }
+}
+
+// The newest three published releases from the visitor's browser, so a new release shows without a rebuild.
+// Returns null when GitHub cannot be reached; the page then keeps the baked list.
+export async function fetchRecentReleases(signal?: AbortSignal): Promise<LatestRelease[] | null> {
+  try {
+    const response = await fetch(LIST_API, { headers: { Accept: "application/vnd.github+json" }, signal });
+    if (!response.ok) return null;
+    const releases = (await response.json()) as (GitHubRelease & { draft?: boolean; prerelease?: boolean })[];
+    const list = releases
+      .filter((r) => !r.draft && !r.prerelease && r.tag_name)
+      .slice(0, 3)
+      .map(parseRelease)
+      .filter((r) => r.version && r.headline);
+    return list.length ? list : null;
   } catch {
     return null;
   }
