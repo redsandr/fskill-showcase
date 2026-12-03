@@ -552,6 +552,7 @@ function SiteFooter() {
     <footer className="site-footer">
       <Link className="wordmark footer-wordmark" href="#top" aria-label="Fskill home">fskill</Link>
       <div className="footer-links"><a href="#demos">Finance workflows</a><a href="#teams">Teams</a><a href="#install">Install</a><a href="https://github.com/redsandr/fskill" target="_blank" rel="noreferrer">GitHub</a></div>
+      <p className="footer-byline">by <a href="https://github.com/redsandr" target="_blank" rel="noreferrer">redsandr</a></p>
       <span className="footer-note">A finance workflow skill for AI agents, tested on cases built from real finance work.</span>
       <div className="footer-mega" aria-hidden="true">fskill</div>
     </footer>
