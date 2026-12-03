@@ -176,8 +176,8 @@ function WhatsNew() {
   const reduced = useReducedMotion();
   return (
     <section className="whats-new" aria-label="What's new in Fskill">
-      <div className="release-marker"><span>WHAT’S NEW</span><span className="release-version">v1.1.1</span></div>
-      <motion.div className="release-copy" whileInView={reduced ? undefined : { x: [-7, 0] }} viewport={{ once: true }} transition={{ duration: .4 }}><h2><a className="release-title" href="https://github.com/redsandr/fskill/releases/tag/v1.1.1" target="_blank" rel="noreferrer"><MotionText mode="words">Askboss keeps your close plan on track.</MotionText></a></h2><MotionText as="p" mode="glide" delay={.12}>Edit the task list and approve it before work begins. Your changes and approval are recorded.</MotionText></motion.div>
+      <div className="release-marker"><span>WHAT’S NEW</span><span className="release-version">v1.3.0</span></div>
+      <motion.div className="release-copy" whileInView={reduced ? undefined : { x: [-7, 0] }} viewport={{ once: true }} transition={{ duration: .4 }}><h2><a className="release-title" href="https://github.com/redsandr/fskill/releases/tag/v1.3.0" target="_blank" rel="noreferrer"><MotionText mode="words">Each approval now belongs to one task.</MotionText></a></h2><MotionText as="p" mode="glide" delay={.12}>Change a task and its approval is asked again. Routine file work skips the task list, and replies lead with the result.</MotionText></motion.div>
     </section>
   );
 }
