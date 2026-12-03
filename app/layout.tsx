@@ -5,8 +5,8 @@ import { ShowcaseInteractions } from "./showcase-interactions";
 import { ScrollProgress } from "./scroll-progress";
 import { SITE_URL } from "./site";
 
-const title = "Fskill — Every Number Traceable";
-const description = "Trace finance findings to their source, review the evidence, and approve corrections before books change.";
+const title = "fskill — Traceable finance checks for AI agents";
+const description = "Finance skill for AI agents: trace ledger and bank figures to their source rows, check journals, and prepare corrections that change nothing until you approve them.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
