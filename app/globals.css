@@ -1457,3 +1457,8 @@ html { scrollbar-color: #3a3145 var(--black); }
 .site-footer .footer-mega { max-width: 100%; overflow: hidden; }
 
 @media (max-width: 719px) { .ft-back, .feature-nav-links a { min-height: 44px; } .site-footer .footer-mega { font-size: 42vw; margin-top: 8px; } }
+
+/* Full agent list, read from the fskill installer at build time. */
+.agent-select-label { display: grid; gap: 8px; margin-top: 10px; color: rgba(255,255,255,.72); font-size: .82rem; }
+.agent-select { width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid rgba(255,255,255,.22); border-radius: 9px; background: rgba(31,20,43,.8); color: #fff; font: inherit; font-size: .95rem; }
+.agent-select option { background: #1f142b; color: #fff; }

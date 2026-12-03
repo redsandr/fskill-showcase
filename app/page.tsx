@@ -13,6 +13,7 @@ import { HeroObject } from "./hero-object";
 import { TypingAnimation } from "../components/ui/typing-animation";
 import { useEffect, useRef, useState } from "react";
 import { bakedRelease, fetchLatestRelease, type LatestRelease } from "./latest-release";
+import installAgents from "./install-agents.json";
 import type { FocusEvent, PointerEvent, ReactNode } from "react";
 
 type StoryKind = "trace" | "askboss" | "migration" | "duplicate";
@@ -60,15 +61,15 @@ const stories: readonly Story[] = [
   },
 ];
 
-const installOptions = [
-  { id: "claude-code", label: "Claude Code", description: "Install the skill for Claude Code.", featured: true },
-  { id: "codex", label: "Codex", description: "Install the skill for Codex.", featured: true },
-  { id: "antigravity", label: "Antigravity", description: "Install the skill for Antigravity.", featured: true },
-  { id: "cursor", label: "Cursor", description: "Install the skill for Cursor.", featured: false },
-  { id: "opencode", label: "OpenCode", description: "Install the skill for OpenCode.", featured: false },
-  { id: "gemini-cli", label: "Gemini CLI", description: "Install the skill for Gemini CLI.", featured: false },
-] as const;
-type InstallAgent = (typeof installOptions)[number]["id"];
+// Read from fskill's installer at build time (scripts/fetch-agents.mjs), so new agents appear on their own.
+const featuredAgents = ["claude-code", "codex", "antigravity"];
+const installOptions = installAgents.map((item) => ({
+  id: item.id,
+  label: item.label,
+  description: `Install the skill for ${item.label}.`,
+  featured: featuredAgents.includes(item.id),
+})).sort((a, b) => Number(b.featured) - Number(a.featured) || featuredAgents.indexOf(a.id) - featuredAgents.indexOf(b.id));
+type InstallAgent = string;
 
 function FloatingNavigation() {
   const linksRef = useRef<HTMLDivElement>(null);
@@ -439,9 +440,17 @@ function InstallSection() {
         {method !== "zip" && (
           <>
             <div id="agent-options" className="agent-options" role="group" aria-label="Choose an AI agent">
-              {installOptions.filter((option) => option.featured || moreAgents || option.id === agent).map((option) => <button type="button" key={option.id} aria-pressed={agent === option.id} className={agent === option.id ? "agent-option is-active" : "agent-option"} onClick={() => { setAgent(option.id); setCopyStatus("idle"); }}>{agent === option.id && <motion.span aria-hidden="true" className="agent-highlight" layoutId={reduced ? undefined : "selected-install-agent"} initial={false} transition={{ type: "spring", stiffness: 360, damping: 34 }} />}<span className="agent-label">{option.label}</span></button>)}
+              {installOptions.filter((option) => option.featured || option.id === agent).map((option) => <button type="button" key={option.id} aria-pressed={agent === option.id} className={agent === option.id ? "agent-option is-active" : "agent-option"} onClick={() => { setAgent(option.id); setCopyStatus("idle"); }}>{agent === option.id && <motion.span aria-hidden="true" className="agent-highlight" layoutId={reduced ? undefined : "selected-install-agent"} initial={false} transition={{ type: "spring", stiffness: 360, damping: 34 }} />}<span className="agent-label">{option.label}</span></button>)}
             </div>
-            <button className="more-agents" type="button" aria-expanded={moreAgents} aria-controls="agent-options" onClick={() => setMoreAgents((open) => !open)}>{moreAgents ? "Show fewer agents" : "More agents"}</button>
+            {moreAgents && (
+              <label className="agent-select-label">
+                <span>All {installOptions.length} agents</span>
+                <select className="agent-select" value={agent} onChange={(event) => { setAgent(event.target.value); setCopyStatus("idle"); }}>
+                  {installOptions.map((option) => <option key={option.id} value={option.id}>{option.label}</option>)}
+                </select>
+              </label>
+            )}
+            <button className="more-agents" type="button" aria-expanded={moreAgents} onClick={() => setMoreAgents((open) => !open)}>{moreAgents ? "Hide the agent list" : "More agents"}</button>
           </>
         )}
         <motion.div key={method + agent} initial={reduced ? false : { opacity: .6, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduced ? 0 : .2 }} className="install-instructions" id="install-instructions" role="region" aria-label={`${selectedMethod.label} installation instructions`}>
@@ -477,6 +486,33 @@ const teamRoles = [
   { role: "Auditor", line: "Check that each figure in a summary traces to a source, that source files were left unchanged, and that every decision has a named approver." },
   { role: "Analyst", line: "Compare periods and branches, explain the variances with source rows, and test whether a forecast holds up against history." },
 ] as const;
+
+const outputItems = [
+  { title: "A clear answer", line: "The result comes first, with the rows it came from and at most one question." },
+  { title: "A preview first", line: "Before your file changes, Fskill asks once. The default is a preview copy, and revisions edit that same preview." },
+  { title: "One final file", line: "Everything lands in fskill-output next to your data: one final file under a fixed name, and a short LIHAT-DULU.md that names it and the backups." },
+  { title: "Evidence to review", line: "An evidence sheet lists the files read, the checks run, the findings and the open questions." },
+] as const;
+
+function OutputsSection() {
+  const reduced = useReducedMotion();
+  return (
+    <section className="team-section" id="outputs" aria-labelledby="outputs-title">
+      <div className="team-intro">
+        <MotionText as="h2" id="outputs-title" mode="words">What you get back.</MotionText>
+        <MotionText as="p" mode="glide" delay={.14}>Your original files are not edited. Results stay in one folder next to your data.</MotionText>
+      </div>
+      <ul className="team-roles">
+        {outputItems.map((item, index) => (
+          <motion.li key={item.title} className="team-role" initial={reduced ? false : { opacity: 0, y: 18 }} animate={reduced ? { opacity: 1, y: 0 } : undefined} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .4 }} transition={reduced ? { duration: 0 } : { duration: .5, delay: index * .06 }}>
+            <h3><span className="accent-serif">{item.title}</span></h3>
+            <p>{item.line}</p>
+          </motion.li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
 function FinanceTeams() {
   const reduced = useReducedMotion();
@@ -519,6 +555,7 @@ export default function Home() {
       <WhatsNew />
       <WorkflowExplorer />
       <FinanceCaseMap />
+      <OutputsSection />
       <FinanceTeams />
       <InstallSection />
       <SiteFooter />

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "prebuild": "node scripts/fetch-release.mjs",
+    "prebuild": "node scripts/fetch-release.mjs && node scripts/fetch-agents.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

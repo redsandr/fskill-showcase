@@ -1,0 +1,310 @@
+[
+  {
+    "id": "adal",
+    "label": "AdaL"
+  },
+  {
+    "id": "aider-desk",
+    "label": "AiderDesk"
+  },
+  {
+    "id": "amp",
+    "label": "Amp"
+  },
+  {
+    "id": "antigravity",
+    "label": "Antigravity"
+  },
+  {
+    "id": "antigravity-cli",
+    "label": "Antigravity CLI"
+  },
+  {
+    "id": "astrbot",
+    "label": "AstrBot"
+  },
+  {
+    "id": "augment",
+    "label": "Augment"
+  },
+  {
+    "id": "autohand-code",
+    "label": "Autohand Code CLI"
+  },
+  {
+    "id": "claude-code",
+    "label": "Claude Code"
+  },
+  {
+    "id": "cline",
+    "label": "Cline"
+  },
+  {
+    "id": "codestudio",
+    "label": "Code Studio"
+  },
+  {
+    "id": "codearts-agent",
+    "label": "CodeArts Agent"
+  },
+  {
+    "id": "codebuddy",
+    "label": "CodeBuddy"
+  },
+  {
+    "id": "codemaker",
+    "label": "Codemaker"
+  },
+  {
+    "id": "codex",
+    "label": "Codex"
+  },
+  {
+    "id": "command-code",
+    "label": "Command Code"
+  },
+  {
+    "id": "continue",
+    "label": "Continue"
+  },
+  {
+    "id": "cortex",
+    "label": "Cortex Code"
+  },
+  {
+    "id": "crush",
+    "label": "Crush"
+  },
+  {
+    "id": "cursor",
+    "label": "Cursor"
+  },
+  {
+    "id": "deepagents",
+    "label": "Deep Agents"
+  },
+  {
+    "id": "devin",
+    "label": "Devin for Terminal"
+  },
+  {
+    "id": "dexto",
+    "label": "Dexto"
+  },
+  {
+    "id": "droid",
+    "label": "Droid (Factory)"
+  },
+  {
+    "id": "firebender",
+    "label": "Firebender"
+  },
+  {
+    "id": "forgecode",
+    "label": "ForgeCode"
+  },
+  {
+    "id": "fx",
+    "label": "fx"
+  },
+  {
+    "id": "gemini-cli",
+    "label": "Gemini CLI"
+  },
+  {
+    "id": "github-copilot",
+    "label": "GitHub Copilot"
+  },
+  {
+    "id": "goose",
+    "label": "Goose"
+  },
+  {
+    "id": "grok",
+    "label": "Grok Build"
+  },
+  {
+    "id": "hermes-agent",
+    "label": "Hermes Agent"
+  },
+  {
+    "id": "bob",
+    "label": "IBM Bob"
+  },
+  {
+    "id": "iflow-cli",
+    "label": "iFlow CLI"
+  },
+  {
+    "id": "inference-sh",
+    "label": "inference.sh"
+  },
+  {
+    "id": "jazz",
+    "label": "Jazz"
+  },
+  {
+    "id": "junie",
+    "label": "Junie"
+  },
+  {
+    "id": "kilo",
+    "label": "Kilo Code"
+  },
+  {
+    "id": "kimchi",
+    "label": "Kimchi"
+  },
+  {
+    "id": "kimi-code-cli",
+    "label": "Kimi Code CLI"
+  },
+  {
+    "id": "kiro-cli",
+    "label": "Kiro CLI"
+  },
+  {
+    "id": "kode",
+    "label": "Kode"
+  },
+  {
+    "id": "lingma",
+    "label": "Lingma"
+  },
+  {
+    "id": "loaf",
+    "label": "Loaf"
+  },
+  {
+    "id": "mcpjam",
+    "label": "MCPJam"
+  },
+  {
+    "id": "minimax-code",
+    "label": "MiniMax Code"
+  },
+  {
+    "id": "mistral-vibe",
+    "label": "Mistral Vibe"
+  },
+  {
+    "id": "moxby",
+    "label": "Moxby"
+  },
+  {
+    "id": "mux",
+    "label": "Mux"
+  },
+  {
+    "id": "neovate",
+    "label": "Neovate"
+  },
+  {
+    "id": "ona",
+    "label": "Ona"
+  },
+  {
+    "id": "openclaw",
+    "label": "OpenClaw"
+  },
+  {
+    "id": "opencode",
+    "label": "OpenCode"
+  },
+  {
+    "id": "openhands",
+    "label": "OpenHands"
+  },
+  {
+    "id": "pi",
+    "label": "Pi"
+  },
+  {
+    "id": "pochi",
+    "label": "Pochi"
+  },
+  {
+    "id": "posit-assistant",
+    "label": "Posit Assistant"
+  },
+  {
+    "id": "qoder",
+    "label": "Qoder"
+  },
+  {
+    "id": "qoder-cn",
+    "label": "Qoder CN"
+  },
+  {
+    "id": "qwen-code",
+    "label": "Qwen Code"
+  },
+  {
+    "id": "reasonix",
+    "label": "Reasonix"
+  },
+  {
+    "id": "replit",
+    "label": "Replit"
+  },
+  {
+    "id": "roo",
+    "label": "Roo Code"
+  },
+  {
+    "id": "rovodev",
+    "label": "Rovo Dev"
+  },
+  {
+    "id": "sarvam-code",
+    "label": "Sarvam Code"
+  },
+  {
+    "id": "tabnine-cli",
+    "label": "Tabnine CLI"
+  },
+  {
+    "id": "terramind",
+    "label": "Terramind"
+  },
+  {
+    "id": "tinycloud",
+    "label": "Tinycloud"
+  },
+  {
+    "id": "trae",
+    "label": "Trae"
+  },
+  {
+    "id": "trae-cn",
+    "label": "Trae CN"
+  },
+  {
+    "id": "universal",
+    "label": "Universal (.agents)"
+  },
+  {
+    "id": "warp",
+    "label": "Warp"
+  },
+  {
+    "id": "windsurf",
+    "label": "Windsurf"
+  },
+  {
+    "id": "zcode",
+    "label": "ZCode"
+  },
+  {
+    "id": "zed",
+    "label": "Zed"
+  },
+  {
+    "id": "zencoder",
+    "label": "Zencoder"
+  },
+  {
+    "id": "zenflow",
+    "label": "Zenflow"
+  }
+]
