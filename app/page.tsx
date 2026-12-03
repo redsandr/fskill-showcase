@@ -12,6 +12,7 @@ import { FinanceCaseMap } from "./review-map";
 import { HeroObject } from "./hero-object";
 import { TypingAnimation } from "../components/ui/typing-animation";
 import { useEffect, useRef, useState } from "react";
+import { bakedRelease, fetchLatestRelease, type LatestRelease } from "./latest-release";
 import type { FocusEvent, PointerEvent, ReactNode } from "react";
 
 type StoryKind = "trace" | "askboss" | "migration" | "duplicate";
@@ -174,10 +175,19 @@ function Hero() {
 
 function WhatsNew() {
   const reduced = useReducedMotion();
+  const [release, setRelease] = useState<LatestRelease>(bakedRelease);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetchLatestRelease(controller.signal).then((latest) => {
+      if (latest && (latest.version !== bakedRelease.version || latest.headline !== bakedRelease.headline)) setRelease(latest);
+    });
+    return () => controller.abort();
+  }, []);
+  const detail = release.highlights.length ? release.highlights.join(". ") + "." : "Read what changed in this release.";
   return (
     <section className="whats-new" aria-label="What's new in Fskill">
-      <div className="release-marker"><span>WHAT’S NEW</span><span className="release-version">v1.3.0</span></div>
-      <motion.div className="release-copy" whileInView={reduced ? undefined : { x: [-7, 0] }} viewport={{ once: true }} transition={{ duration: .4 }}><h2><a className="release-title" href="https://github.com/redsandr/fskill/releases/tag/v1.3.0" target="_blank" rel="noreferrer"><MotionText mode="words">Each approval now belongs to one task.</MotionText></a></h2><MotionText as="p" mode="glide" delay={.12}>Change a task and its approval is asked again. Before your file changes, Fskill asks once and works on a preview copy. Replies lead with the result, and a check that read no rows says so instead of passing.</MotionText></motion.div>
+      <div className="release-marker"><span>WHAT’S NEW</span><span className="release-version">{release.version}</span></div>
+      <motion.div key={release.version} className="release-copy" whileInView={reduced ? undefined : { x: [-7, 0] }} viewport={{ once: true }} transition={{ duration: .4 }}><h2><a className="release-title" href={release.url} target="_blank" rel="noreferrer"><MotionText mode="words">{release.headline}</MotionText></a></h2><MotionText as="p" mode="glide" delay={.12}>{detail}</MotionText></motion.div>
     </section>
   );
 }
