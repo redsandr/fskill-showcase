@@ -34,11 +34,15 @@ const structuredData = {
   author: { "@type": "Person", name: "redsandr", url: "https://github.com/redsandr" },
 };
 
+// The site name that search engines show next to the address.
+const websiteData = { "@context": "https://schema.org", "@type": "WebSite", name: "fskill", url: SITE_URL };
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteData) }} />
         <ShowcaseInteractions /><ScrollProgress />{children}
       </body>
     </html>
