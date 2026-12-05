@@ -1,5 +1,12 @@
 [
   {
+    "version": "v1.3.2",
+    "url": "https://github.com/redsandr/fskill/releases/tag/v1.3.2",
+    "headline": "Clearer write rule for outputs, and a measured comparison of the models.",
+    "highlights": [],
+    "publishedAt": "2026-12-05T10:42:38Z"
+  },
+  {
     "version": "v1.3.1",
     "url": "https://github.com/redsandr/fskill/releases/tag/v1.3.1",
     "headline": "Proposals are no longer held back while a fact is missing, and installs can learn about new releases.",
@@ -16,16 +23,5 @@
       "Routine work stays routine"
     ],
     "publishedAt": "2026-12-03T07:36:11Z"
-  },
-  {
-    "version": "v1.2.0",
-    "url": "https://github.com/redsandr/fskill/releases/tag/v1.2.0",
-    "headline": "Clearer results, complete records of large checks, and safer plan edits.",
-    "highlights": [
-      "Checks tell you when they looked at nothing",
-      "Large results keep every line",
-      "Stricter reconciliation"
-    ],
-    "publishedAt": "2026-12-02T14:41:36Z"
   }
 ]
