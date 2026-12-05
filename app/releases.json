@@ -1,5 +1,12 @@
 [
   {
+    "version": "v1.4.0",
+    "url": "https://github.com/redsandr/fskill/releases/tag/v1.4.0",
+    "headline": "A correction needs its preview and approval code before it counts, and --out keeps every output in one folder.",
+    "highlights": [],
+    "publishedAt": "2026-12-05T11:33:47Z"
+  },
+  {
     "version": "v1.3.2",
     "url": "https://github.com/redsandr/fskill/releases/tag/v1.3.2",
     "headline": "Clearer write rule for outputs, and a measured comparison of the models.",
@@ -12,16 +19,5 @@
     "headline": "Proposals are no longer held back while a fact is missing, and installs can learn about new releases.",
     "highlights": [],
     "publishedAt": "2026-12-03T18:30:54Z"
-  },
-  {
-    "version": "v1.3.0",
-    "url": "https://github.com/redsandr/fskill/releases/tag/v1.3.0",
-    "headline": "Shorter replies, one clear question before changing a file, and stricter Askboss approvals.",
-    "highlights": [
-      "Replies you understand on first read",
-      "One question before your file changes",
-      "Routine work stays routine"
-    ],
-    "publishedAt": "2026-12-03T07:36:11Z"
   }
 ]
