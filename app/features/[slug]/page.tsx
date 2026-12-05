@@ -5,9 +5,16 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { featurePages } from "../feature-data";
 import { FeatureSteps } from "./feature-steps";
+import type { Metadata } from "next";
+import { featureMetadata } from "./metadata";
 
 export function generateStaticParams() {
   return Object.keys(featurePages).map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: Readonly<{ params: Promise<{ slug: string }> }>): Promise<Metadata> {
+  const { slug } = await params;
+  return featureMetadata(slug);
 }
 
 export default async function FeaturePage({ params }: Readonly<{ params: Promise<{ slug: string }> }>) {
