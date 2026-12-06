@@ -1,8 +1,15 @@
 [
   {
+    "version": "v2.0.0",
+    "url": "https://github.com/redsandr/fskill/releases/tag/v2.0.0",
+    "headline": "fskill 2.0 separates workbook reading, Askboss plan management, and formula and VBA inspection while keeping the fcheck.py entry point.",
+    "highlights": [],
+    "publishedAt": "2026-12-05T12:12:03Z"
+  },
+  {
     "version": "v1.4.0",
     "url": "https://github.com/redsandr/fskill/releases/tag/v1.4.0",
-    "headline": "A correction needs its preview and approval code before it counts, and --out keeps every output in one folder.",
+    "headline": "Evidence sheets refuse a proposal that has no preview and approval code, and every output can go to one folder.",
     "highlights": [],
     "publishedAt": "2026-12-05T11:33:47Z"
   },
@@ -12,12 +19,5 @@
     "headline": "Clearer write rule for outputs, and a measured comparison of the models.",
     "highlights": [],
     "publishedAt": "2026-12-05T10:42:38Z"
-  },
-  {
-    "version": "v1.3.1",
-    "url": "https://github.com/redsandr/fskill/releases/tag/v1.3.1",
-    "headline": "Proposals are no longer held back while a fact is missing, and installs can learn about new releases.",
-    "highlights": [],
-    "publishedAt": "2026-12-03T18:30:54Z"
   }
 ]

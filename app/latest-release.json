@@ -1,7 +1,7 @@
 {
-  "version": "v1.4.0",
-  "url": "https://github.com/redsandr/fskill/releases/tag/v1.4.0",
-  "headline": "A correction needs its preview and approval code before it counts, and --out keeps every output in one folder.",
+  "version": "v2.0.0",
+  "url": "https://github.com/redsandr/fskill/releases/tag/v2.0.0",
+  "headline": "fskill 2.0 separates workbook reading, Askboss plan management, and formula and VBA inspection while keeping the fcheck.py entry point.",
   "highlights": [],
-  "publishedAt": "2026-12-05T11:33:47Z"
+  "publishedAt": "2026-12-05T12:12:03Z"
 }
