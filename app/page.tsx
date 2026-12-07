@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useInView } from "motion/react";
 import { useReducedMotion } from "./use-reduced-motion";
 import { ArrowRight, ArrowUpRight, Check, Minus, Plus, SealCheck, WarningCircle } from "@phosphor-icons/react";
 import { FinanceConversation } from "./finance-conversation";
+import { AlternativesSection, ManualVsFskill, ReliabilitySection, WhyNotJustChat } from "./trust-sections";
 import { BrandLink, HeroAtmosphere, MotionText } from "./motion-presentation";
 import { SiteHeader } from "./site-header";
 import { InstallLink } from "./install-link";
@@ -104,6 +105,8 @@ function FloatingNavigation() {
           />
           {[
             ["Demos", "#demos"],
+            ["Why Fskill", "#difference"],
+            ["Reliability", "#reliability"],
             ["Workflow", "#workflow"],
             ["Install", "#install"],
           ].map(([label, href]) => (
@@ -136,6 +139,9 @@ function FloatingNavigation() {
             >
               {[
                 ["Try the review", "#demos"],
+                ["Why not just a chat", "#difference"],
+                ["Other tools", "#alternatives"],
+                ["Can you trust it", "#reliability"],
                 ["Finance workflows", "#stories"],
                 ["Review process", "#workflow"],
                 ["Installation", "#install"],
@@ -400,7 +406,10 @@ function WorkflowExplorer() {
   );
 }
 
+const askMessage = "Install the fskill finance skill for yourself from https://github.com/redsandr/fskill. If Node.js is available, run: npx skills add redsandr/fskill -g -a followed by your own agent id, such as claude-code or codex. Otherwise clone the repository and run: python tools/install.py with this agent's name. Then make sure Python 3.10 or newer and openpyxl are installed, install openpyxl if it is missing, and tell me in one sentence when fskill is ready.";
+
 const installMethods = [
+  { id: "ask", label: "Ask your agent", description: "No commands for you. For agents that can run commands, such as Claude Code or Codex." },
   { id: "npx", label: "npx", description: "One command, using Node.js. Installs only the skill." },
   { id: "installer", label: "Installer", description: "Python installer. Keeps the install easy to update." },
   { id: "zip", label: "ZIP upload", description: "No terminal. For ChatGPT and the Claude apps." },
@@ -409,18 +418,22 @@ type InstallMethod = (typeof installMethods)[number]["id"];
 
 function InstallSection() {
   const reduced = useReducedMotion();
-  const [method, setMethod] = useState<InstallMethod>("npx");
+  const [method, setMethod] = useState<InstallMethod>("ask");
   const [agent, setAgent] = useState<InstallAgent>("claude-code");
   const [moreAgents, setMoreAgents] = useState(false);
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "unavailable">("idle");
   const selectedOption = installOptions.find((option) => option.id === agent) ?? installOptions[0];
   const selectedMethod = installMethods.find((item) => item.id === method) ?? installMethods[0];
   const commands =
-    method === "npx"
+    method === "ask"
+      ? askMessage
+      : method === "npx"
       ? `npx skills add redsandr/fskill -a ${agent} -g`
       : `git clone https://github.com/redsandr/fskill.git\ncd fskill\npython tools/install.py ${agent}`;
   const requirements =
-    method === "npx"
+    method === "ask"
+      ? "The agent checks Node.js or Python and installs openpyxl for the Excel checks. You approve each command it asks to run."
+      : method === "npx"
       ? "Needs Node.js for this command. The Excel checks also need Python 3.10 or newer with openpyxl."
       : method === "installer"
         ? "Python 3.10 or newer. For Excel files, install openpyxl."
@@ -439,7 +452,7 @@ function InstallSection() {
     <section className="install-section" id="install" aria-labelledby="install-title">
       <div className="install-copy">
         <MotionText as="h2" id="install-title" mode="words">Choose how to install.</MotionText>
-        <MotionText as="p" mode="glide" delay={.14}>Pick the way that suits you. No developer tools are needed for the ZIP upload.</MotionText>
+        <MotionText as="p" mode="glide" delay={.14}>Not technical? Choose Ask your agent and paste one message; the agent installs Fskill and checks what it needs. Using ChatGPT or the Claude apps? Choose ZIP upload.</MotionText>
       </div>
       <div className="install-picker">
         <div className="agent-options" role="group" aria-label="Install method">
@@ -450,7 +463,7 @@ function InstallSection() {
             </button>
           ))}
         </div>
-        {method !== "zip" && (
+        {method !== "zip" && method !== "ask" && (
           <>
             <div id="agent-options" className="agent-options" role="group" aria-label="Choose an AI agent">
               {installOptions.filter((option) => option.featured || option.id === agent).map((option) => <button type="button" key={option.id} aria-pressed={agent === option.id} className={agent === option.id ? "agent-option is-active" : "agent-option"} onClick={() => { setAgent(option.id); setCopyStatus("idle"); }}>{agent === option.id && <motion.span aria-hidden="true" className="agent-highlight" layoutId={reduced ? undefined : "selected-install-agent"} initial={false} transition={{ type: "spring", stiffness: 360, damping: 34 }} />}<span className="agent-label">{option.label}</span></button>)}
@@ -467,7 +480,18 @@ function InstallSection() {
           </>
         )}
         <motion.div key={method + agent} initial={reduced ? false : { opacity: .6, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduced ? 0 : .2 }} className="install-instructions" id="install-instructions" role="region" aria-label={`${selectedMethod.label} installation instructions`}>
-          {method === "zip" ? (
+          {method === "ask" ? (
+            <>
+              <div className="install-instructions-head"><strong>Ask your agent</strong><span>{selectedMethod.description}</span></div>
+              <ol className="zip-steps">
+                <li>Copy the message below and paste it into your agent.</li>
+                <li>Approve the commands it asks to run. It installs Fskill and openpyxl, then says when it is ready.</li>
+                <li>Restart the agent. Give it copies of a ledger and a bank statement and ask: <code>Use fskill to reconcile these. Where do they differ?</code></li>
+              </ol>
+              <pre className="ask-message"><code>{askMessage}</code></pre>
+              <button className="copy-command" type="button" onClick={copyCommands}>{copyStatus === "copied" ? "Copied" : copyStatus === "unavailable" ? "Copy unavailable in this browser" : "Copy the message"}</button>
+            </>
+          ) : method === "zip" ? (
             <>
               <div className="install-instructions-head"><strong>ZIP upload</strong><span>{selectedMethod.description}</span></div>
               <ol className="zip-steps">
@@ -551,7 +575,7 @@ function SiteFooter() {
   return (
     <footer className="site-footer">
       <Link className="wordmark footer-wordmark" href="#top" aria-label="Fskill home">fskill</Link>
-      <div className="footer-links"><a href="#demos">Finance workflows</a><a href="#teams">Teams</a><a href="#install">Install</a><a href="https://github.com/redsandr/fskill" target="_blank" rel="noreferrer">GitHub</a></div>
+      <div className="footer-links"><a href="#demos">Finance workflows</a><a href="#alternatives">Other tools</a><a href="#reliability">Reliability</a><a href="#teams">Teams</a><a href="#install">Install</a><a href="https://github.com/redsandr/fskill" target="_blank" rel="noreferrer">GitHub</a></div>
       <p className="footer-byline">by <a href="https://github.com/redsandr" target="_blank" rel="noreferrer">redsandr</a></p>
       <span className="footer-note">A finance workflow skill for AI agents, tested on cases built from real finance work.</span>
       <div className="footer-mega" aria-hidden="true">fskill</div>
@@ -566,10 +590,14 @@ export default function Home() {
       <FloatingNavigation />
       <Hero />
       <FinanceConversation />
+      <WhyNotJustChat />
+      <AlternativesSection />
       <WhatsNew />
       <WorkflowExplorer />
       <FinanceCaseMap />
       <OutputsSection />
+      <ManualVsFskill />
+      <ReliabilitySection />
       <FinanceTeams />
       <InstallSection />
       <SiteFooter />
