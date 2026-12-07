@@ -6,7 +6,7 @@ import { ScrollProgress } from "./scroll-progress";
 import { SITE_URL } from "./site";
 
 const title = "fskill — Traceable finance checks for AI agents";
-const description = "A finance skill for AI agents. It shows where every number comes from and prepares fixes that change nothing until you approve.";
+const description = "A free, open-source finance skill for AI agents. It shows where every number comes from and prepares fixes that change nothing until you approve.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
