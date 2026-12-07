@@ -1614,3 +1614,19 @@ button.fs-sheet-row:hover { background: var(--panel-raised); color: var(--white)
 .trust-tool-name { display: grid; gap: 2px; width: 100%; }
 .trust-tool-name small { color: var(--muted); font-size: .78rem; font-weight: 400; }
 .trust-tools .trust-row > span[role="rowheader"] { align-content: start; }
+.trust-combo { display: grid; gap: 18px; padding: clamp(16px, 2.4vw, 26px); border: 1px solid var(--line); border-radius: 26px; background: var(--panel); }
+.trust-combo-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+.trust-combo-head h3 { margin: 0; color: var(--white); font-size: clamp(1.2rem, 2.2vw, 1.5rem); letter-spacing: -.02em; }
+.trust-combo-tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 14px; background: var(--ink); }
+.trust-combo-tab { position: relative; isolation: isolate; min-height: 38px; padding: 0 14px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); font: 500 .84rem var(--sans); cursor: pointer; transition: color .2s ease; }
+.trust-combo-tab:hover { color: var(--white); }
+.trust-combo-tab.is-active { color: var(--ink); }
+.trust-combo-tab > span:not(.trust-combo-pill) { position: relative; z-index: 1; }
+.trust-combo-pill { position: absolute; inset: 0; z-index: 0; border-radius: 10px; background: var(--lavender); }
+.trust-combo-tab:focus-visible { outline: 2px solid var(--violet-bright); outline-offset: 2px; }
+.trust-combo-figure { display: grid; gap: 12px; margin: 0; }
+.trust-combo-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 16px; background: #121513; }
+.trust-combo-figure figcaption { max-width: 80ch; color: var(--soft); font-size: .95rem; line-height: 1.6; }
+@media (max-width: 560px) { .trust-combo-tab { flex: 1 1 calc(50% - 4px); padding: 6px 8px; font-size: .76rem; } }
+.trust-combo-media { display: block; border-radius: 16px; }
+.trust-combo-media:focus-visible { outline: 2px solid var(--violet-bright); outline-offset: 3px; }

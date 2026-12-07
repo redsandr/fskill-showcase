@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { useState } from "react";
 import { ArrowUpRight } from "@phosphor-icons/react";
 import { MotionText } from "./motion-presentation";
 import { InstallLink } from "./install-link";
@@ -230,6 +231,8 @@ const tools = [
     great: "Working inside an open workbook: answers with links to the cells it used, adjusting assumptions while keeping formulas intact, finding the cause of an error, and building or filling in models across tabs. Runs in the Excel sidebar on the web, Windows and Mac.",
     together: "Fskill picks up when the question spans files outside one workbook, such as a ledger export against a bank statement, and when the answer needs an evidence sheet and an operator-applied correction with a backup and a receipt.",
     href: "https://claude.com/docs/office-agents/excel",
+    gif: "claude-excel",
+    flow: "Claude for Excel links the South total to cell C5 and finds the formula intact. Fskill ties the old and new workbooks, traces the gap to row 90 of the daily sheet and builds a preview with no differences.",
   },
   {
     name: "Microsoft Copilot in Excel",
@@ -237,6 +240,8 @@ const tools = [
     great: "Building and editing workbooks with Excel's own features: formulas across sheets, tables, charts and PivotTables, with edit, plan and chat modes. Part of Microsoft 365 where your licence includes it.",
     together: "Use Fskill for the review step: tracing each figure to its source rows, testing a correction against the ledger and leaving a record a reviewer can check.",
     href: "https://support.microsoft.com/en-us/copilot-excel",
+    gif: "copilot",
+    flow: "Copilot builds a PivotTable and chart by branch. Fskill ties the pivot to the daily sheet and finds row 90 outside its data range; after the range is fixed, tie finds no differences.",
   },
   {
     name: "Finance & Accounting plugin",
@@ -244,6 +249,8 @@ const tools = [
     great: "The broadest finance coverage: month-end close, journal entries, reconciliations, financial statements, variance analysis and SOX testing, with workpapers for professional review.",
     together: "Fskill can feed it traced findings. Keep Fskill's evidence sheet with the reconciliation or journal workpaper the plugin prepares.",
     href: "https://github.com/anthropics/knowledge-work-plugins/blob/main/finance/README.md",
+    gif: "finance-plugin",
+    flow: "Fskill finds a transfer booked twice and an unbooked bank fee. The plugin prepares the reconciliation workpaper and journals for review, and Fskill tests those journals before the operator applies them.",
   },
   {
     name: "Power Query",
@@ -251,8 +258,42 @@ const tools = [
     great: "Importing, cleaning and combining recurring exports with steps you can refresh every month.",
     together: "Standardise the bank export with Power Query, then give the result and the ledger to Fskill. Keep the original references so a reviewer can trace rows after the reshaping.",
     href: "https://learn.microsoft.com/en-us/power-query/power-query-what-is-power-query",
+    gif: "power-query",
+    flow: "Power Query combines the branch petty cash logs and keeps each source file and row. Fskill traces receipt KK-017 to row 18 of the original file and tests the journal; next month, refresh and rerun.",
   },
 ] as const;
+
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+function CombinationViewer() {
+  const reduced = useReducedMotion();
+  const [active, setActive] = useState(0);
+  const tool = tools[active];
+  return (
+    <div className="trust-combo">
+      <div className="trust-combo-head">
+        <h3>See them work together</h3>
+        <div className="trust-combo-tabs" role="tablist" aria-label="Choose a combination">
+          {tools.map((item, index) => (
+            <button key={item.gif} type="button" role="tab" aria-selected={index === active} className={index === active ? "trust-combo-tab is-active" : "trust-combo-tab"} onClick={() => setActive(index)}>
+              {index === active && <motion.span layoutId={reduced ? undefined : "trust-combo-pill"} className="trust-combo-pill" aria-hidden="true" transition={{ type: "spring", stiffness: 380, damping: 34 }} />}
+              <span>{item.name} + Fskill</span>
+            </button>
+          ))}
+        </div>
+      </div>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.figure key={tool.gif} className="trust-combo-figure" role="tabpanel" initial={reduced ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={reduced ? undefined : { opacity: 0, y: -6 }} transition={{ duration: reduced ? 0 : .3, ease: [0.16, 1, 0.3, 1] }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <a className="trust-combo-media" href={`${basePath}/alternatives/${tool.gif}.gif`} target="_blank" rel="noreferrer" aria-label={`Open the ${tool.name} and Fskill animation full size`}>
+            <img src={`${basePath}/alternatives/${tool.gif}.gif`} width={1120} height={630} alt={`${tool.name} and Fskill working together. ${tool.flow}`} loading="lazy" />
+          </a>
+          <figcaption>{tool.flow}</figcaption>
+        </motion.figure>
+      </AnimatePresence>
+    </div>
+  );
+}
 
 export function AlternativesSection() {
   return (
@@ -275,6 +316,7 @@ export function AlternativesSection() {
           </div>
         ))}
       </Reveal>
+      <CombinationViewer />
       <p className="trust-footnote">
         Summaries follow each vendor&apos;s own documentation as of December 2026; plans and features change, so check their pages. No head-to-head test has compared these tools on the same jobs.{" "}
         <SourceLink href={blob("docs/alternatives.md")}>How they fit together</SourceLink>
