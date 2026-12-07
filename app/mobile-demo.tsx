@@ -9,7 +9,7 @@ import { applySteps, scenarios } from "./demo-scenarios";
 
 type Sheet = "evidence" | "checks" | "approval" | null;
 
-const sheetTitle: Readonly<Record<Exclude<Sheet, null>, string>> = { evidence: "Source rows", checks: "Checks", approval: "Operator approval" };
+const sheetTitle: Readonly<Record<Exclude<Sheet, null>, string>> = { evidence: "Source rows", checks: "Checks", approval: "Approval" };
 const column = (index: number) => String.fromCharCode(65 + index);
 
 export function MobileDemo() {
@@ -75,7 +75,7 @@ export function MobileDemo() {
     { id: "checks", label: checksDone ? "Checks ✓" : "Checks", icon: CheckSquare },
     { id: "approval", label: applied >= applySteps.length ? "Applied" : "Approval", icon: SealCheck },
   ];
-  const liveLabel = applied >= applySteps.length ? "Applied" : applied >= 0 ? "Operator applying" : checksDone ? "Preview ready" : revealed > 1 && revealed < replyAt ? "Reading files" : "Read only";
+  const liveLabel = applied >= applySteps.length ? "Applied" : applied >= 0 ? "Applying the fix" : checksDone ? "Fix ready" : revealed > 1 && revealed < replyAt ? "Reading files" : "Read only";
 
   return (
     <div className="ph-stage" ref={stageRef} aria-label="Fskill demo, phone layout">
@@ -115,7 +115,7 @@ export function MobileDemo() {
                       const done = revealed - 1 > i + 1 || revealed >= replyAt;
                       return (
                         <motion.li key={step.command} className={done ? "is-done" : ""} initial={reduced ? false : { opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: .25 }}>
-                          <code>$ fskill {step.command}</code>
+                          <code>{step.command}</code>
                           <span>{done ? step.result : "reading…"}</span>
                         </motion.li>
                       );
@@ -131,14 +131,14 @@ export function MobileDemo() {
                 {revealed >= sourceAt && (
                   <motion.button type="button" className="ph-source" initial={reduced ? false : { opacity: 0, scale: .94 }} animate={{ opacity: 1, scale: 1 }} transition={{ type: "spring", stiffness: 300, damping: 26 }} onClick={() => setSheet("evidence")}>
                     <span className="ph-source-icon"><FileText size={18} aria-hidden="true" /></span>
-                    <span className="ph-source-text"><strong>{file.name} · {file.sheet}!A{file.firstRow + row}</strong><small>Open the source row</small></span>
+                    <span className="ph-source-text"><strong>{file.name} · row {file.firstRow + row}</strong><small>Open the source row</small></span>
                     <CaretRight size={16} weight="bold" className="ph-source-go" aria-hidden="true" />
                   </motion.button>
                 )}
                 {applied >= applySteps.length && (
                   <motion.div className="ph-bubble ph-bubble-agent" initial={reduced ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-                    <span className="ph-agent-name">Operator</span>
-                    <p>{script.target} updated from the preview. {script.balance.before} → {script.balance.after}. Backup verified, receipt saved.</p>
+                    <span className="ph-agent-name">Approved</span>
+                    <p>{script.target} updated. {script.balance.before} → {script.balance.after}. Backup and receipt saved.</p>
                   </motion.div>
                 )}
               </motion.div>
@@ -190,7 +190,7 @@ export function MobileDemo() {
                       <motion.div className="ph-approval" initial={reduced ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
                         <p>{script.preview.summary}</p>
                         <small>{script.preview.title} · code {script.code}</small>
-                        <button type="button" className="ph-action" onClick={() => setSheet("approval")}><SealCheck size={16} aria-hidden="true" />Hand it to the operator</button>
+                        <button type="button" className="ph-action" onClick={() => setSheet("approval")}><SealCheck size={16} aria-hidden="true" />Send for approval</button>
                       </motion.div>
                     )}
                   </>
@@ -201,15 +201,15 @@ export function MobileDemo() {
                     <SealCheck size={30} weight="duotone" aria-hidden="true" />
                     {!checksDone ? (
                       <>
-                        <p>Run the checks first. Fskill only prepares a preview; it never changes a file on its own.</p>
+                        <p>Run the checks first. Fskill never changes a file on its own.</p>
                         <button type="button" className="ph-action" onClick={() => setSheet("checks")}><CheckSquare size={16} aria-hidden="true" />Open the checks</button>
                       </>
                     ) : (
                       <>
-                        <p>A person applies {script.preview.title} from a separate terminal with its code.</p>
+                        <p>A person applies the fix by typing its code.</p>
                         <code className="ph-code">APPLY {script.code}</code>
                         {applied < 0 ? (
-                          <button type="button" className="ph-action" onClick={() => setApplied(0)}><LockSimple size={16} aria-hidden="true" />Apply as the operator</button>
+                          <button type="button" className="ph-action" onClick={() => setApplied(0)}><LockSimple size={16} aria-hidden="true" />Approve and apply</button>
                         ) : (
                           <ol className="ph-steps">
                             {applySteps.map((step, i) => <li key={step} className={i < applied ? "is-done" : ""}><CheckSquare size={15} weight={i < applied ? "fill" : "regular"} aria-hidden="true" />{step}</li>)}

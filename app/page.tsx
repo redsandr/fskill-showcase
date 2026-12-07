@@ -31,34 +31,34 @@ const stories: readonly Story[] = [
   {
     kind: "trace",
     slug: "missing-transaction",
-    title: "Trace a missing transaction",
-    description: "See which source row exposes the gap, then review how a proposed correction is checked.",
-    steps: ["Trace the gap", "Open the source row", "Review the correction"],
-    linkLabel: "Explore the receipt review",
+    title: "Find a missing transaction",
+    description: "See the row behind the gap, then check the fix.",
+    steps: ["Find the gap", "Open the row", "Check the fix"],
+    linkLabel: "See the receipt example",
   },
   {
     kind: "askboss",
     slug: "month-end-close",
-    title: "Agree on the close before work starts",
-    description: "Askboss drafts a task list from the files. Edit it and approve it; each approval is tied to its task, and only approved tasks proceed.",
-    steps: ["Draft the close list", "Edit the tasks", "Approve the work"],
-    linkLabel: "Explore the close plan",
+    title: "Agree on the month-end plan first",
+    description: "Fskill drafts a task list from your files. You edit and approve it. Only approved tasks go ahead.",
+    steps: ["Draft the list", "Edit the tasks", "Approve"],
+    linkLabel: "See the month-end example",
   },
   {
     kind: "migration",
     slug: "workbook-migration",
-    title: "Know whether the new workbook is ready",
-    description: "Compare branch and period totals, trace differences to source rows, and check them against the agreed finish line.",
-    steps: ["Compare totals", "Trace a difference", "Check the finish line"],
-    linkLabel: "Explore workbook migration",
+    title: "Is the new workbook ready?",
+    description: "Compare totals with the old workbook and find the row behind each difference.",
+    steps: ["Compare totals", "Find the difference", "Check what's left"],
+    linkLabel: "See the workbook example",
   },
   {
     kind: "duplicate",
     slug: "duplicate-sale",
-    title: "Review a duplicate before reversing it",
-    description: "Match the sale entries, inspect the proposed reversal, and approve it before any change is applied.",
-    steps: ["Match the entries", "Preview the reversal", "Wait for approval"],
-    linkLabel: "Explore duplicate review",
+    title: "Check a duplicate before removing it",
+    description: "Find the matching entries, preview the reversal, and approve before anything changes.",
+    steps: ["Match the entries", "Preview the reversal", "Approve"],
+    linkLabel: "See the duplicate example",
   },
 ];
 
@@ -174,7 +174,7 @@ function Hero() {
       <HeroObject />
       <h1 id="hero-title" className="hero-title"><span className="hero-title-copy">Every Number Traceable</span><TypingAnimation aria-hidden="true" className="hero-title-typing" typeSpeed={38} startOnView={false} blinkCursor={false}>Every Number Traceable</TypingAnimation></h1>
       <svg className="hero-trace" viewBox="0 0 600 28" aria-hidden="true" focusable="false"><path className="hero-trace-line" d="M6 18 C 110 6, 210 26, 320 15 S 520 6, 590 14" /><circle className="hero-trace-dot" cx="590" cy="14" r="5" /></svg>
-      <MotionText as="p" mode="wipe" delay={.28}>Give an AI agent a finance task and its source files. Fskill guides it to trace findings, verify evidence, and prepare proposed corrections for your review.</MotionText>
+      <MotionText as="p" mode="wipe" delay={.28}>Give your AI agent a finance task and the files. Fskill shows where every number comes from and prepares fixes for you to approve.</MotionText>
       <div className="hero-actions"><InstallLink className="button button-light" href="#install">Install</InstallLink><a className="button hero-demo-link" href="#demos">Try Fskill</a></div>
     </section>
   );
@@ -213,9 +213,9 @@ function WhatsNew() {
 }
 
 const traceStages = [
-  { title: "The ledger is missing a receipt.", detail: "The cash log shows a Rp250,000 payment for water jugs and gas. There’s no matching ledger entry.", status: "No matching entry", record: "Cash Log · Row 18" },
-  { title: "Here’s the source row.", detail: "Row 18 records receipt KK-017 for Rp250,000. Use that line to verify the amount before reviewing the correction.", status: "Receipt found", record: "Cash Log · Row 18" },
-  { title: "Review the proposed correction.", detail: "The proposed correction uses the Rp250,000 amount from the receipt. The ledger stays unchanged until you approve a correction.", status: "Awaiting approval", record: "Correction preview" },
+  { title: "The ledger is missing a receipt.", detail: "The cash log has a Rp250,000 payment for water and gas. The ledger doesn't.", status: "Not in the ledger", record: "Cash Log · Row 18" },
+  { title: "Here's the row.", detail: "Row 18 shows receipt KK-017 for Rp250,000.", status: "Receipt found", record: "Cash Log · Row 18" },
+  { title: "Check the fix.", detail: "The fix uses the Rp250,000 from the receipt. Nothing changes until you approve.", status: "Waiting for approval", record: "Fix preview" },
 ] as const;
 
 function SourceDemo({ active }: Readonly<{ active: number }>) {
@@ -240,21 +240,21 @@ function SourceDemo({ active }: Readonly<{ active: number }>) {
 }
 
 function AskbossDemo({ active }: Readonly<{ active: number }>) {
-  if (active === 0) return <div className="task-demo"><div className="mini-ledger-head"><span>November close · draft tasks</span><span>NOT APPROVED</span></div>{["Reconcile bank activity", "Review open invoices", "Check branch balances"].map((task) => <div className="task-row" key={task}><span className="empty-check" />{task}<small>Proposed</small></div>)}</div>;
-  if (active === 1) return <div className="task-demo"><div className="mini-ledger-head"><span>Your edited list</span><span>3 ACTIVE TASKS</span></div><div className="task-row"><span className="checked-box"><Check size={12} weight="bold" aria-hidden="true" /></span>Reconcile bank activity<small>Kept</small></div><div className="task-row"><span className="checked-box"><Check size={12} weight="bold" aria-hidden="true" /></span>Review open invoices<small>Kept</small></div><div className="task-row task-dropped"><span className="minus-box"><Minus size={12} weight="bold" aria-hidden="true" /></span>Check branch balances<small>Dropped</small></div><div className="task-row"><span className="plus-box"><Plus size={12} weight="bold" aria-hidden="true" /></span>Review petty cash receipts<small>Added</small></div></div>;
-  return <div className="task-demo"><div className="mini-ledger-head"><span>November close · approved list</span><span className="green-label">APPROVED</span></div>{["Reconcile bank activity", "Review open invoices", "Review petty cash receipts"].map((task) => <div className="task-row" key={task}><span className="checked-box"><Check size={12} weight="bold" aria-hidden="true" /></span>{task}<small>Ready</small></div>)}<div className="source-confirm"><span><Check size={12} weight="bold" aria-hidden="true" /></span> Only approved tasks proceed.</div></div>;
+  if (active === 0) return <div className="task-demo"><div className="mini-ledger-head"><span>November close · draft tasks</span><span>NOT APPROVED</span></div>{["Match bank and ledger", "Check open invoices", "Check branch balances"].map((task) => <div className="task-row" key={task}><span className="empty-check" />{task}<small>Proposed</small></div>)}</div>;
+  if (active === 1) return <div className="task-demo"><div className="mini-ledger-head"><span>Your edited list</span><span>3 ACTIVE TASKS</span></div><div className="task-row"><span className="checked-box"><Check size={12} weight="bold" aria-hidden="true" /></span>Match bank and ledger<small>Kept</small></div><div className="task-row"><span className="checked-box"><Check size={12} weight="bold" aria-hidden="true" /></span>Check open invoices<small>Kept</small></div><div className="task-row task-dropped"><span className="minus-box"><Minus size={12} weight="bold" aria-hidden="true" /></span>Check branch balances<small>Dropped</small></div><div className="task-row"><span className="plus-box"><Plus size={12} weight="bold" aria-hidden="true" /></span>Check petty cash receipts<small>Added</small></div></div>;
+  return <div className="task-demo"><div className="mini-ledger-head"><span>November close · approved list</span><span className="green-label">APPROVED</span></div>{["Match bank and ledger", "Check open invoices", "Check petty cash receipts"].map((task) => <div className="task-row" key={task}><span className="checked-box"><Check size={12} weight="bold" aria-hidden="true" /></span>{task}<small>Ready</small></div>)}<div className="source-confirm"><span><Check size={12} weight="bold" aria-hidden="true" /></span> Only approved tasks go ahead.</div></div>;
 }
 
 function MigrationDemo({ active }: Readonly<{ active: number }>) {
   if (active === 0) return <div className="compare-demo"><div className="mini-ledger-head"><span>Branch totals · February</span></div><div className="compare-head"><span>Branch</span><span>Old file</span><span>New file</span></div>{[["North", "Compared", "Matches"], ["South", "Compared", "Difference"], ["East", "Compared", "Matches"]].map(([branch, oldValue, newValue]) => <div className="compare-row" key={branch}><span>{branch}</span><span>{oldValue}</span><span className={newValue === "Difference" ? "difference-value" : ""}>{newValue}</span></div>)}</div>;
   if (active === 1) return <div className="source-inspector"><span className="micro-label">DIFFERENCE FOUND · SOUTH BRANCH</span><strong>February sales</strong><div className="migration-difference"><span>Difference in new workbook</span><b>Rp4,330,500</b></div><div className="difference-callout">A sale dated 14 February is missing from the new file.</div></div>;
-  return <div className="task-demo"><div className="mini-ledger-head"><span>Migration finish line</span><span>REVIEW</span></div><div className="finish-line"><strong>6</strong><span>branch and period totals to compare</span></div><div className="finish-line"><strong>5 / 6</strong><span>match the old workbook so far</span></div><div className="source-confirm"><span><WarningCircle size={14} weight="bold" aria-hidden="true" /></span> One difference remains for review.</div></div>;
+  return <div className="task-demo"><div className="mini-ledger-head"><span>Ready to switch?</span><span>NOT YET</span></div><div className="finish-line"><strong>6</strong><span>totals to compare</span></div><div className="finish-line"><strong>5 / 6</strong><span>match the old workbook</span></div><div className="source-confirm"><span><WarningCircle size={14} weight="bold" aria-hidden="true" /></span> One difference left to check.</div></div>;
 }
 
 function DuplicateDemo({ active }: Readonly<{ active: number }>) {
   if (active === 0) return <div className="duplicate-demo"><div className="mini-ledger-head"><span>Sales ledger · May 14</span><span>2 MATCHES</span></div><div className="duplicate-row"><b>JU-0302</b><span>Branch sale</span><strong>Rp5,760,000</strong><small>Ledger row 42</small></div><div className="duplicate-row duplicate-mark"><b>JU-0303</b><span>Branch sale</span><strong>Rp5,760,000</strong><small>Ledger row 57</small></div><div className="duplicate-callout">Same date, description, and amount.</div></div>;
-  if (active === 1) return <div className="mini-journal"><div className="mini-ledger-head"><span>Proposed reversal</span><span>PREVIEW ONLY</span></div><p>Reversal proposed for the second matching journal.</p><div className="migration-difference"><span>Original journal</span><b>JU-0302</b></div><div className="migration-difference"><span>Matching entry</span><b>JU-0303</b></div><div className="preview-amount"><strong>Rp5,760,000</strong><span>Amount from the matched entries</span></div><div className="wait-review">No changes applied</div></div>;
-  return <div className="task-demo approval-demo"><span className="approval-large"><SealCheck size={30} weight="duotone" aria-hidden="true" /></span><span className="micro-label">PROPOSED REVERSAL</span><h3>Waiting for finance review</h3><p>Review both source journals and the proposed effect before approving.</p><div className="approval-tag">NOT APPLIED</div></div>;
+  if (active === 1) return <div className="mini-journal"><div className="mini-ledger-head"><span>Reversal preview</span><span>PREVIEW ONLY</span></div><p>Reverse the second entry.</p><div className="migration-difference"><span>Keep</span><b>JU-0302</b></div><div className="migration-difference"><span>Reverse</span><b>JU-0303</b></div><div className="preview-amount"><strong>Rp5,760,000</strong><span>Same amount in both</span></div><div className="wait-review">No changes applied</div></div>;
+  return <div className="task-demo approval-demo"><span className="approval-large"><SealCheck size={30} weight="duotone" aria-hidden="true" /></span><span className="micro-label">REVERSAL</span><h3>Waiting for your approval</h3><p>Check both entries before you approve.</p><div className="approval-tag">NOT APPLIED</div></div>;
 }
 
 function DemoSurface({ kind, active }: Readonly<{ kind: StoryKind; active: number }>) {
@@ -339,9 +339,9 @@ function StorySection({ story }: Readonly<{ story: Story }>) {
 }
 
 const storyInsights = {
-  askboss: ["Start with a draft of the checks for November close.", "Change the draft to match the work your team needs.", "Fskill proceeds with the tasks you approve."],
-  migration: ["Compare the old and new workbooks by branch.", "Find the sale behind the South Branch difference.", "Check whether the proposed correction brings the totals into line."],
-  duplicate: ["Compare the two journal entries before proposing a reversal.", "Review the reversal for the duplicate sale.", "The reversal stays pending until you approve it."],
+  askboss: ["Fskill drafts the November tasks.", "Change them to fit your team.", "Only the tasks you approve go ahead."],
+  migration: ["Compare old and new workbooks by branch.", "Find the sale behind the South difference.", "Check the fix brings the totals in line."],
+  duplicate: ["Compare the two entries.", "Preview the reversal.", "Nothing changes until you approve."],
 } as const;
 
 const demoTitles: Readonly<Record<StoryKind, string>> = {
@@ -387,7 +387,7 @@ function WorkflowExplorer() {
     <section className="workflow-explorer" id="stories" aria-labelledby="workflow-explorer-title">
       <div className="workflow-explorer-intro">
         <MotionText as="h2" mode="words" id="workflow-explorer-title">What you can check</MotionText>
-        <MotionText as="p" mode="glide">Choose a finance task to see what Fskill checks and what comes back for review.</MotionText>
+        <MotionText as="p" mode="glide">Pick a task to see how it works.</MotionText>
       </div>
       <div className="workflow-explorer-switch" role="group" aria-label="Finance tasks">
         {stories.map((item) => (
@@ -409,9 +409,9 @@ function WorkflowExplorer() {
 const askMessage = "Install the fskill finance skill for yourself from https://github.com/redsandr/fskill. If Node.js is available, run: npx skills add redsandr/fskill -g -a followed by your own agent id, such as claude-code or codex. Otherwise clone the repository and run: python tools/install.py with this agent's name. Then make sure Python 3.10 or newer and openpyxl are installed, install openpyxl if it is missing, and tell me in one sentence when fskill is ready.";
 
 const installMethods = [
-  { id: "ask", label: "Ask your agent", description: "No commands for you. For agents that can run commands, such as Claude Code or Codex." },
-  { id: "npx", label: "npx", description: "One command, using Node.js. Installs only the skill." },
-  { id: "installer", label: "Installer", description: "Python installer. Keeps the install easy to update." },
+  { id: "ask", label: "Ask your agent", description: "Easiest. Paste one message and your agent does the rest." },
+  { id: "npx", label: "npx", description: "One command. Needs Node.js." },
+  { id: "installer", label: "Installer", description: "Python installer. Easy to update later." },
   { id: "zip", label: "ZIP upload", description: "No terminal. For ChatGPT and the Claude apps." },
 ] as const;
 type InstallMethod = (typeof installMethods)[number]["id"];
@@ -432,12 +432,12 @@ function InstallSection() {
       : `git clone https://github.com/redsandr/fskill.git\ncd fskill\npython tools/install.py ${agent}`;
   const requirements =
     method === "ask"
-      ? "The agent checks Node.js or Python and installs openpyxl for the Excel checks. You approve each command it asks to run."
+      ? "Your agent asks before running each command."
       : method === "npx"
-      ? "Needs Node.js for this command. The Excel checks also need Python 3.10 or newer with openpyxl."
+      ? "Needs Node.js. Excel checks also need Python 3.10+ and openpyxl."
       : method === "installer"
-        ? "Python 3.10 or newer. For Excel files, install openpyxl."
-        : "Turn on code execution in the workspace so the Excel checks can run.";
+        ? "Needs Python 3.10+. For Excel files, also openpyxl."
+        : "Turn on code execution so the Excel checks can run.";
 
   async function copyCommands() {
     try {
@@ -452,7 +452,7 @@ function InstallSection() {
     <section className="install-section" id="install" aria-labelledby="install-title">
       <div className="install-copy">
         <MotionText as="h2" id="install-title" mode="words">Choose how to install.</MotionText>
-        <MotionText as="p" mode="glide" delay={.14}>Not technical? Choose Ask your agent and paste one message; the agent installs Fskill and checks what it needs. Using ChatGPT or the Claude apps? Choose ZIP upload.</MotionText>
+        <MotionText as="p" mode="glide" delay={.14}>Not technical? Pick Ask your agent and paste one message. Using ChatGPT or the Claude apps? Pick ZIP upload.</MotionText>
       </div>
       <div className="install-picker">
         <div className="agent-options" role="group" aria-label="Install method">
@@ -484,9 +484,9 @@ function InstallSection() {
             <>
               <div className="install-instructions-head"><strong>Ask your agent</strong><span>{selectedMethod.description}</span></div>
               <ol className="zip-steps">
-                <li>Copy the message below and paste it into your agent.</li>
-                <li>Approve the commands it asks to run. It installs Fskill and openpyxl, then says when it is ready.</li>
-                <li>Restart the agent. Give it copies of a ledger and a bank statement and ask: <code>Use fskill to reconcile these. Where do they differ?</code></li>
+                <li>Copy the message and paste it into your agent.</li>
+                <li>Approve the commands it asks to run. It tells you when it's ready.</li>
+                <li>Restart the agent. Give it a copy of a ledger and a bank statement, then ask: <code>Use fskill to reconcile these. Where do they differ?</code></li>
               </ol>
               <pre className="ask-message"><code>{askMessage}</code></pre>
               <button className="copy-command" type="button" onClick={copyCommands}>{copyStatus === "copied" ? "Copied" : copyStatus === "unavailable" ? "Copy unavailable in this browser" : "Copy the message"}</button>
@@ -517,18 +517,18 @@ function InstallSection() {
 }
 
 const teamRoles = [
-  { role: "Accountant", line: "Find the entry behind a difference, open its source row, and prepare a correction for review. Nothing is posted until you approve it." },
-  { role: "Tax reviewer", line: "See which transactions may carry tax and which documents to collect. Fskill flags the question for your tax consultant and does not decide rates or treatment." },
-  { role: "Finance", line: "Decide which corrections go ahead, set the close deadlines, and approve the switch to a new workbook once the totals match." },
-  { role: "Auditor", line: "Check that each figure in a summary traces to a source, that source files were left unchanged, and that every decision has a named approver." },
-  { role: "Analyst", line: "Compare periods and branches, explain the variances with source rows, and test whether a forecast holds up against history." },
+  { role: "Accountant", line: "Find the entry behind a difference and prepare a fix. Nothing is posted until you approve." },
+  { role: "Tax reviewer", line: "See which transactions may involve tax. Fskill flags the question; your tax consultant decides." },
+  { role: "Finance", line: "Approve fixes, set close deadlines, and decide when to switch to a new workbook." },
+  { role: "Auditor", line: "Check that every figure has a source, files stayed unchanged, and each decision has an approver." },
+  { role: "Analyst", line: "Compare months and branches, and explain each difference with the rows behind it." },
 ] as const;
 
 const outputItems = [
-  { title: "A clear answer", line: "The result comes first, with the rows it came from and at most one question." },
-  { title: "A preview first", line: "Before your file changes, Fskill asks once. The default is a preview copy, and revisions edit that same preview." },
-  { title: "One final file", line: "Everything lands in fskill-output next to your data: one final file under a fixed name, and a short LIHAT-DULU.md that names it and the backups." },
-  { title: "Evidence to review", line: "An evidence sheet lists the files read, the checks run, the findings and the open questions." },
+  { title: "A clear answer", line: "The result first, with the rows behind it." },
+  { title: "A preview first", line: "Fskill asks before changing anything. By default it works on a copy." },
+  { title: "One folder", line: "Everything goes in one folder next to your data, with a short note saying which file to open." },
+  { title: "Proof to review", line: "A short report: the files read, the checks run, and anything still open." },
 ] as const;
 
 function OutputsSection() {
@@ -537,7 +537,7 @@ function OutputsSection() {
     <section className="team-section" id="outputs" aria-labelledby="outputs-title">
       <div className="team-intro">
         <MotionText as="h2" id="outputs-title" mode="words">What you get back.</MotionText>
-        <MotionText as="p" mode="glide" delay={.14}>Your original files are not edited. Results stay in one folder next to your data.</MotionText>
+        <MotionText as="p" mode="glide" delay={.14}>Your original files stay untouched.</MotionText>
       </div>
       <ul className="team-roles">
         {outputItems.map((item, index) => (
@@ -557,7 +557,7 @@ function FinanceTeams() {
     <section className="team-section" id="teams" aria-labelledby="team-title">
       <div className="team-intro">
         <MotionText as="h2" id="team-title" mode="words">Made for the people who check the numbers.</MotionText>
-        <MotionText as="p" mode="glide" delay={.14}>The agent prepares and traces. Each role decides what happens next.</MotionText>
+        <MotionText as="p" mode="glide" delay={.14}>The agent does the digging. You decide.</MotionText>
       </div>
       <ul className="team-roles">
         {teamRoles.map((item, index) => (
@@ -577,7 +577,7 @@ function SiteFooter() {
       <Link className="wordmark footer-wordmark" href="#top" aria-label="Fskill home">fskill</Link>
       <div className="footer-links"><a href="#demos">Finance workflows</a><a href="#alternatives">Other tools</a><a href="#reliability">Reliability</a><a href="#teams">Teams</a><a href="#install">Install</a><a href="https://github.com/redsandr/fskill" target="_blank" rel="noreferrer">GitHub</a></div>
       <p className="footer-byline">by <a href="https://github.com/redsandr" target="_blank" rel="noreferrer">redsandr</a></p>
-      <span className="footer-note">A finance workflow skill for AI agents, tested on cases built from real finance work.</span>
+      <span className="footer-note">A finance skill for AI agents, built from real finance work.</span>
       <div className="footer-mega" aria-hidden="true">fskill</div>
     </footer>
   );

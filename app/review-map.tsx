@@ -23,7 +23,7 @@ const stages: readonly Stage[] = [
     slug: "source-records",
     label: "Source",
     title: "Cash Log · row 18",
-    detail: "The receipt is in the cash log, with no matching ledger entry.",
+    detail: "The receipt is in the cash log, but not in the ledger.",
     icon: Table,
     facts: [["File", "Cash log.xlsx"], ["Row", "18"], ["Receipt", "KK-017 · Rp250,000"]],
   },
@@ -31,31 +31,31 @@ const stages: readonly Stage[] = [
     slug: "missing-transaction",
     label: "Difference",
     title: "No ledger match",
-    detail: "Fskill follows the difference back to the source row and states what could not be matched.",
+    detail: "Fskill finds the row behind the difference and says what is missing.",
     icon: MagnifyingGlass,
     facts: [["Ledger", "No entry for KK-017"], ["Status", "Unmatched"]],
   },
   {
     slug: "verification",
     label: "Check",
-    title: "Figures compared",
-    detail: "The reported amount is compared with its source before the finding is treated as an error.",
+    title: "Numbers checked",
+    detail: "The amount is checked against its source before calling it an error.",
     icon: Scales,
     facts: [["Amount", "Rp250,000"], ["Source", "Matches row 18"]],
   },
   {
     slug: "correction-review",
     label: "Preview",
-    title: "Proposed journal",
-    detail: "The proposal is shown as a preview. The books stay unchanged.",
+    title: "Fix preview",
+    detail: "You see the fix first. Your books stay the same.",
     icon: Eye,
-    facts: [["Journal", "Preview only"], ["Books", "Not changed"]],
+    facts: [["Fix", "Preview only"], ["Books", "Not changed"]],
   },
   {
     slug: "approval",
     label: "Your review",
     title: "Approval required",
-    detail: "A correction waits for an explicit approval after the reviewer has seen the preview.",
+    detail: "Nothing is applied until you say yes.",
     icon: SealCheck,
     facts: [["Decision", "Yours"], ["Status", "Awaiting approval"]],
   },
@@ -108,8 +108,8 @@ export function FinanceCaseMap() {
   return (
     <section className="review-section" id="workflow" aria-labelledby="case-map-title">
       <div className="review-intro">
-        <MotionText as="h2" id="case-map-title" mode="words">Step away from the rows.</MotionText>
-        <MotionText as="p" mode="wipe" delay={.14}>Fskill prepares the review. Nothing changes until you approve it.</MotionText>
+        <MotionText as="h2" id="case-map-title" mode="words">From difference to approval.</MotionText>
+        <MotionText as="p" mode="wipe" delay={.14}>Five steps. Nothing changes until you approve.</MotionText>
       </div>
 
       <div ref={ref} className="review-board" tabIndex={0} role="region" aria-label="Review stages. Use the arrow keys to move between stages." onKeyDown={onKey}>
