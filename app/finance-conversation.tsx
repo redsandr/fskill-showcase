@@ -174,7 +174,7 @@ function DesktopDemo() {
     const timer = window.setTimeout(() => {
       if (traced < scenario.trace.length) {
         const step = scenario.trace[traced];
-        note(`fskill ${step.command} → ${step.result}`, traced === scenario.trace.length - 1 ? "find" : undefined);
+        note(`${step.command}: ${step.result}`, traced === scenario.trace.length - 1 ? "find" : undefined);
         setTraced(traced + 1);
       } else {
         note(`Finding: ${scenario.balance.before} · ${scenario.balance.label}`, "find");
@@ -192,7 +192,7 @@ function DesktopDemo() {
         note(`Check passed: ${activeTasks[checked]}`, "ok");
         setChecked(checked + 1);
       } else {
-        note(`Preview written: ${scenario.preview.title} · approval code ${scenario.code}`);
+        note(`Fix ready: ${scenario.preview.title} · code ${scenario.code}`);
         setPhase("preview");
       }
     }, reduced ? 40 : 620);
@@ -204,7 +204,7 @@ function DesktopDemo() {
     if (phase !== "applying") return;
     const timer = window.setTimeout(() => {
       if (applied < applySteps.length) {
-        note(`Operator: ${applySteps[applied]}`, "ok");
+        note(applySteps[applied], "ok");
         setApplied(applied + 1);
       } else {
         setPhase("applied");
@@ -262,7 +262,7 @@ function DesktopDemo() {
     setSent(draft.trim());
     setDraft("");
     setLog([]);
-    note(`Request: “${draft.trim()}” · read only`);
+    note(`Question: “${draft.trim()}”`);
     setTraced(0);
     setPhase("tracing");
   }
@@ -273,8 +273,8 @@ function DesktopDemo() {
   }
 
   function choosePlan(askboss: boolean) {
-    setTasks(askboss ? [`Use ${scenario.files[0].name} as the baseline`, ...scenario.checks] : [...scenario.checks]);
-    if (askboss) note("Askboss: to-do list handed over for review");
+    setTasks(askboss ? [`Treat ${scenario.files[0].name} as the correct version`, ...scenario.checks] : [...scenario.checks]);
+    if (askboss) note("To-do list ready for you to edit");
     setPhase("planned");
     setView("checks");
   }
@@ -289,20 +289,20 @@ function DesktopDemo() {
 
   function submitApply() {
     if (command.trim().toUpperCase() !== applyPhrase) {
-      setCommandError(`That does not match the preview code. Type ${applyPhrase}. Nothing was changed.`);
+      setCommandError(`Wrong code. Type ${applyPhrase}. Nothing was changed.`);
       return;
     }
     setCommandError(null);
-    note(`Operator confirmed ${applyPhrase} for ${scenario.target}`);
+    note(`Approved with code ${scenario.code}`);
     setApplied(0);
     setPhase("applying");
   }
 
   const status = phase === "tracing"
-    ? `fskill ${scenario.trace[Math.min(traced, scenario.trace.length - 1)].command}`
+    ? scenario.trace[Math.min(traced, scenario.trace.length - 1)].command
     : phase === "checking" ? `Running check ${Math.min(checked + 1, activeTasks.length)} of ${activeTasks.length}`
-    : phase === "preview" ? "Preview ready · waiting for operator"
-    : phase === "applying" ? "Operator applying"
+    : phase === "preview" ? "Fix ready · waiting for approval"
+    : phase === "applying" ? "Applying the fix"
     : phase === "applied" ? "Applied · receipt saved"
     : "Read only";
 
@@ -375,7 +375,7 @@ function DesktopDemo() {
                       {phase !== "draft" && <button type="button" className="fs-btn fs-btn-ghost fs-btn-icon" onClick={() => { setAutoplay(false); reset(index, false); }}><ArrowCounterClockwise size={15} aria-hidden="true" />Restart</button>}
                     </div>
 
-                    {phase === "draft" && <div className="fs-empty"><p>Send the message below, or press Play to watch the whole review from question to applied correction.</p></div>}
+                    {phase === "draft" && <div className="fs-empty"><p>Send the question, or press Play to watch the whole review.</p></div>}
                     {sent && <p className="fs-user">{sent}</p>}
 
                     {atLeast(phase, "tracing") && (
@@ -384,7 +384,7 @@ function DesktopDemo() {
                           const done = i < traced;
                           return (
                             <motion.li key={step.command} className={done ? "is-done" : ""} initial={reduced ? false : { opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: .25 }}>
-                              <code><span aria-hidden="true">$</span> fskill {step.command}</code>
+                              <code>{step.command}</code>
                               <span>{done ? step.result : <><span className="fs-loader" aria-hidden="true" />reading…</>}</span>
                             </motion.li>
                           );
@@ -400,12 +400,12 @@ function DesktopDemo() {
 
                     {phase === "finding" && (
                       <div className="fs-actions">
-                        <button type="button" className="fs-btn" onClick={() => choosePlan(false)}><CheckSquare size={16} aria-hidden="true" />Use the recommended plan</button>
-                        <button type="button" className="fs-btn fs-btn-ghost" onClick={() => choosePlan(true)}>Plan it with Askboss</button>
+                        <button type="button" className="fs-btn" onClick={() => choosePlan(false)}><CheckSquare size={16} aria-hidden="true" />Use the suggested checks</button>
+                        <button type="button" className="fs-btn fs-btn-ghost" onClick={() => choosePlan(true)}>Make a to-do list first</button>
                         <button type="button" className="fs-btn fs-btn-ghost" onClick={openFinding}><FileText size={16} aria-hidden="true" />Show the source row</button>
                       </div>
                     )}
-                    {phase === "planned" && <div className="fs-actions"><p>The plan is in Checks. Edit it, then run it.</p><button type="button" className="fs-btn" onClick={() => setView("checks")}><CheckSquare size={16} aria-hidden="true" />Open the checks</button></div>}
+                    {phase === "planned" && <div className="fs-actions"><p>Your checks are ready. Edit them, then run.</p><button type="button" className="fs-btn" onClick={() => setView("checks")}><CheckSquare size={16} aria-hidden="true" />Open the checks</button></div>}
                     {phase === "checking" && <div className="fs-status-line" role="status"><span className="fs-loader" aria-hidden="true" />Check {Math.min(checked + 1, activeTasks.length)} of {activeTasks.length}: {activeTasks[Math.min(checked, activeTasks.length - 1)]}</div>}
 
                     {ready && (
@@ -413,8 +413,8 @@ function DesktopDemo() {
                         <p className="fs-preview-file"><FileText size={15} aria-hidden="true" />{scenario.preview.title}</p>
                         <div className="fs-delta"><span>{scenario.balance.before}</span><i aria-hidden="true">→</i><strong>{scenario.balance.after}</strong></div>
                         <strong>{scenario.preview.summary}</strong>
-                        <p>{phase === "applied" ? `${scenario.target} was changed by the operator, with a verified backup and a receipt.` : `${scenario.target} has not been changed. Approval code ${scenario.code} is bound to this preview.`}</p>
-                        {phase === "applied" ? <p role="status" className="fs-approved">Applied by the operator · receipt saved.</p> : phase === "preview" && <div className="fs-actions"><button type="button" className="fs-btn" onClick={() => setView("approval")}><SealCheck size={16} aria-hidden="true" />Hand it to the operator</button></div>}
+                        <p>{phase === "applied" ? `${scenario.target} was updated. A backup and a receipt were saved.` : `${scenario.target} is unchanged. Approval code: ${scenario.code}.`}</p>
+                        {phase === "applied" ? <p role="status" className="fs-approved">Applied · receipt saved.</p> : phase === "preview" && <div className="fs-actions"><button type="button" className="fs-btn" onClick={() => setView("approval")}><SealCheck size={16} aria-hidden="true" />Send for approval</button></div>}
                       </motion.div>
                     )}
 
@@ -440,14 +440,14 @@ function DesktopDemo() {
                       ))}
                     </div>
                     <SheetGrid file={scenario.files[shownFile]} showMarks={found} selectedRow={selection?.file === shownFile ? selection.row : null} onSelect={(row) => setSelection({ file: shownFile, row })} />
-                    <p className="fs-hint">{found ? "Highlighted rows are the ones behind the finding. Select any row to see it in Source details." : "Send the request first. Fskill reads the files without changing them."}</p>
+                    <p className="fs-hint">{found ? "Highlighted rows explain the finding. Click any row for details." : "Send the question first. Fskill only reads these files."}</p>
                   </div>
                 )}
 
                 {view === "checks" && (
                   <div className="fs-list">
                     <p className="fs-section-title">Checks · {activeTasks.length}{phase === "planned" ? " · edit before running" : ""}</p>
-                    {!atLeast(phase, "planned") && <p className="fs-hint">{found ? "Choose a plan in the conversation first." : "The plan appears here after the first finding."}</p>}
+                    {!atLeast(phase, "planned") && <p className="fs-hint">{found ? "Choose the checks in the conversation first." : "Checks appear here after the first finding."}</p>}
                     {atLeast(phase, "planned") && tasks.map((task, i) => {
                       const done = atLeast(phase, "checking") && i < checked;
                       const locked = phase !== "planned";
@@ -470,18 +470,18 @@ function DesktopDemo() {
 
                 {view === "approval" && (
                   <div className="fs-list">
-                    <p className="fs-section-title">Approval · operator</p>
+                    <p className="fs-section-title">Approval</p>
                     <div className="fs-approval-card">
                       <SealCheck size={28} weight="duotone" aria-hidden="true" />
                       <div>
-                        <strong>{phase === "applied" ? "Applied with a receipt" : ready ? "Waiting for the operator" : "Nothing to approve yet"}</strong>
-                        <p>{ready ? "The agent stops at the preview. A person applies it from a separate terminal by typing the code bound to that preview." : "Run the checks first. Fskill only prepares a preview; it never changes a workbook on its own."}</p>
+                        <strong>{phase === "applied" ? "Applied, receipt saved" : ready ? "Waiting for your approval" : "Nothing to approve yet"}</strong>
+                        <p>{ready ? "The agent stops here. A person applies the fix by typing its code." : "Run the checks first. Fskill never changes a file on its own."}</p>
                       </div>
                     </div>
                     {ready && (
-                      <div className="fs-term" aria-label="Operator terminal">
-                        <div className="fs-term-bar"><Terminal size={15} aria-hidden="true" /><span>operator · separate terminal</span></div>
-                        <p><span className="fs-term-prompt">$</span> fskill operator apply “{scenario.target}”</p>
+                      <div className="fs-term" aria-label="Approval window">
+                        <div className="fs-term-bar"><Terminal size={15} aria-hidden="true" /><span>approval · separate window</span></div>
+                        <p><span className="fs-term-prompt">$</span> apply the fix to “{scenario.target}”</p>
                         <p className="fs-term-dim">preview  {scenario.preview.title}</p>
                         <p className="fs-term-dim">code     <b>{scenario.code}</b></p>
                         {phase === "preview" ? (
@@ -516,10 +516,10 @@ function DesktopDemo() {
               {found && (
                 <div className="fs-proof">
                   <div className="workbook-proof">
-                    <div className="workbook-proof-heading"><strong>{scenario.balance.label}</strong><span>{phase === "applied" ? "Applied" : ready ? "Correction preview" : "Difference found"}</span></div>
+                    <div className="workbook-proof-heading"><strong>{scenario.balance.label}</strong><span>{phase === "applied" ? "Applied" : ready ? "Fix ready" : "Difference found"}</span></div>
                     <dl className="workbook-proof-totals">
-                      <div><dt>Original difference</dt><dd>{scenario.balance.before}</dd></div>
-                      {ready && <motion.div initial={reduced ? false : { opacity: .4, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .24 }}><dt>After correction</dt><dd>{scenario.balance.after}</dd></motion.div>}
+                      <div><dt>Difference</dt><dd>{scenario.balance.before}</dd></div>
+                      {ready && <motion.div initial={reduced ? false : { opacity: .4, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .24 }}><dt>After the fix</dt><dd>{scenario.balance.after}</dd></motion.div>}
                     </dl>
                   </div>
                 </div>
@@ -528,15 +528,15 @@ function DesktopDemo() {
                 {selectedFile && selectedRow ? (
                   <motion.div key={`${selection?.file}-${selection?.row}`} className="fs-record" initial={reduced ? false : { opacity: 0, x: 8 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : .22 }}>
                     <strong>{selectedFile.name}</strong>
-                    <p className="fs-record-ref">{selectedFile.sheet}!A{selectedFile.firstRow + (selection?.row ?? 0)}:{column(selectedFile.columns.length - 1)}{selectedFile.firstRow + (selection?.row ?? 0)}</p>
+                    <p className="fs-record-ref">Sheet {selectedFile.sheet} · row {selectedFile.firstRow + (selection?.row ?? 0)}</p>
                     <dl className="fs-record-cells">{selectedFile.columns.map((name, i) => <div key={name}><dt>{name}</dt><dd>{selectedRow[i]}</dd></div>)}</dl>
                     {found && selectedFile.marked.includes(selection?.row ?? -1) && <p>{selectedFile.note}</p>}
                   </motion.div>
                 ) : (
-                  <p key="hint" className="fs-hint">{found ? "Select the underlined reference or a spreadsheet row to see where the figure comes from." : "Every figure Fskill reports is tied to a file, sheet and row. They appear here."}</p>
+                  <p key="hint" className="fs-hint">{found ? "Click the underlined amount or any row to see where it comes from." : "Every number links to its file, sheet and row. They show up here."}</p>
                 )}
               </AnimatePresence>
-              <p className="fs-section-title fs-log-title">Run log · {log.length}</p>
+              <p className="fs-section-title fs-log-title">Activity · {log.length}</p>
               {log.length ? (
                 <ol ref={logRef} className="fs-log">
                   {log.map((entry) => (
@@ -545,7 +545,7 @@ function DesktopDemo() {
                     </motion.li>
                   ))}
                 </ol>
-              ) : <p className="fs-hint">Empty until the review starts.</p>}
+              ) : <p className="fs-hint">Nothing yet.</p>}
             </div>
           </aside>
         </div>

@@ -72,7 +72,7 @@ export default async function FeaturePage({ params }: Readonly<{ params: Promise
 
       <section className="ft-cta">
         <MotionText as="h2" mode="words">Try Fskill with your agent.</MotionText>
-        <MotionText as="p" mode="glide" delay={.1}>Choose how to install, then ask a finance question in your own words.</MotionText>
+        <MotionText as="p" mode="glide" delay={.1}>Install it, then ask a finance question in your own words.</MotionText>
         <InstallLink className="ft-cta-button" href="/#install">Choose how to install</InstallLink>
       </section>
 
