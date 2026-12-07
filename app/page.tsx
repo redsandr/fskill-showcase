@@ -174,7 +174,7 @@ function Hero() {
       <HeroObject />
       <h1 id="hero-title" className="hero-title"><span className="hero-title-copy">Every Number Traceable</span><TypingAnimation aria-hidden="true" className="hero-title-typing" typeSpeed={38} startOnView={false} blinkCursor={false}>Every Number Traceable</TypingAnimation></h1>
       <svg className="hero-trace" viewBox="0 0 600 28" aria-hidden="true" focusable="false"><path className="hero-trace-line" d="M6 18 C 110 6, 210 26, 320 15 S 520 6, 590 14" /><circle className="hero-trace-dot" cx="590" cy="14" r="5" /></svg>
-      <MotionText as="p" mode="wipe" delay={.28}>Give your AI agent a finance task and the files. Fskill shows where every number comes from and prepares fixes for you to approve.</MotionText>
+      <MotionText as="p" mode="wipe" delay={.28}>Give your AI agent a finance task and the files. Fskill shows where every number comes from and prepares fixes for you to approve. Free and open source.</MotionText>
       <div className="hero-actions"><InstallLink className="button button-light" href="#install">Install</InstallLink><a className="button hero-demo-link" href="#demos">Try Fskill</a></div>
     </section>
   );
@@ -452,7 +452,7 @@ function InstallSection() {
     <section className="install-section" id="install" aria-labelledby="install-title">
       <div className="install-copy">
         <MotionText as="h2" id="install-title" mode="words">Choose how to install.</MotionText>
-        <MotionText as="p" mode="glide" delay={.14}>Not technical? Pick Ask your agent and paste one message. Using ChatGPT or the Claude apps? Pick ZIP upload.</MotionText>
+        <MotionText as="p" mode="glide" delay={.14}>Free and open source (MIT licence). Not technical? Pick Ask your agent and paste one message. Using ChatGPT or the Claude apps? Pick ZIP upload.</MotionText>
       </div>
       <div className="install-picker">
         <div className="agent-options" role="group" aria-label="Install method">
@@ -577,7 +577,7 @@ function SiteFooter() {
       <Link className="wordmark footer-wordmark" href="#top" aria-label="Fskill home">fskill</Link>
       <div className="footer-links"><a href="#demos">Finance workflows</a><a href="#alternatives">Other tools</a><a href="#reliability">Reliability</a><a href="#teams">Teams</a><a href="#install">Install</a><a href="https://github.com/redsandr/fskill" target="_blank" rel="noreferrer">GitHub</a></div>
       <p className="footer-byline">by <a href="https://github.com/redsandr" target="_blank" rel="noreferrer">redsandr</a></p>
-      <span className="footer-note">A finance skill for AI agents, built from real finance work.</span>
+      <span className="footer-note">A free, open-source finance skill for AI agents, built from real finance work.</span>
       <div className="footer-mega" aria-hidden="true">fskill</div>
     </footer>
   );
