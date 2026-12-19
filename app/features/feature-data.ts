@@ -25,7 +25,7 @@ export const featurePages: Readonly<Record<string, FeaturePage>> = {
     title: "Check the numbers before calling it an error.",
     summary: "The amount is compared with its source and the ledger first.",
     context: "Looking wrong is not enough. The numbers and their sources must agree.",
-    review: "See which checks back the finding and what is still open. A check that read nothing says so.",
+    review: "See which checks back the finding and what is still open. A missing fact becomes a question in the same reply; the report and preview are ready while you answer.",
     steps: ["Compare the amount with its source", "Check the related ledger entries", "Note what is still open"],
   },
   "correction-review": {

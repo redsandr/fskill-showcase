@@ -528,7 +528,7 @@ const outputItems = [
   { title: "A clear answer", line: "The result first, with the rows behind it." },
   { title: "A preview first", line: "Fskill asks before changing anything. By default it works on a copy." },
   { title: "One folder", line: "Everything goes in one folder next to your data, with a short note saying which file to open." },
-  { title: "Proof to review", line: "A short report: the files read, the checks run, and anything still open." },
+  { title: "Proof to review", line: "A short report for every job, even a plain question: the files read, the checks run, and anything still open." },
 ] as const;
 
 function OutputsSection() {
