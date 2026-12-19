@@ -1,7 +1,11 @@
 {
-  "version": "v2.0.0",
-  "url": "https://github.com/redsandr/fskill/releases/tag/v2.0.0",
-  "headline": "fskill 2.0 separates workbook reading, Askboss plan management, and formula and VBA inspection while keeping the fcheck.py entry point.",
-  "highlights": [],
-  "publishedAt": "2026-12-05T12:12:03Z"
+  "version": "v2.1.0",
+  "url": "https://github.com/redsandr/fskill/releases/tag/v2.1.0",
+  "headline": "fskill 2.1 makes the evidence sheet part of every job and asks for missing facts without holding work back.",
+  "highlights": [
+    "Every job ends with an evidence sheet",
+    "Figures come from logged checks",
+    "Two candidate routes"
+  ],
+  "publishedAt": "2026-12-19T13:47:59Z"
 }

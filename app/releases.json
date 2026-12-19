@@ -1,5 +1,16 @@
 [
   {
+    "version": "v2.1.0",
+    "url": "https://github.com/redsandr/fskill/releases/tag/v2.1.0",
+    "headline": "fskill 2.1 makes the evidence sheet part of every job and asks for missing facts without holding work back.",
+    "highlights": [
+      "Every job ends with an evidence sheet",
+      "Figures come from logged checks",
+      "Two candidate routes"
+    ],
+    "publishedAt": "2026-12-19T13:47:59Z"
+  },
+  {
     "version": "v2.0.0",
     "url": "https://github.com/redsandr/fskill/releases/tag/v2.0.0",
     "headline": "fskill 2.0 separates workbook reading, Askboss plan management, and formula and VBA inspection while keeping the fcheck.py entry point.",
@@ -12,12 +23,5 @@
     "headline": "Evidence sheets refuse a proposal that has no preview and approval code, and every output can go to one folder.",
     "highlights": [],
     "publishedAt": "2026-12-05T11:33:47Z"
-  },
-  {
-    "version": "v1.3.2",
-    "url": "https://github.com/redsandr/fskill/releases/tag/v1.3.2",
-    "headline": "Clearer write rule for outputs, and a measured comparison of the models.",
-    "highlights": [],
-    "publishedAt": "2026-12-05T10:42:38Z"
   }
 ]
