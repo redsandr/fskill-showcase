@@ -1,0 +1,89 @@
+/* The easy way in: demo, situations and how to use it (app/easy.tsx, app/demo.tsx, app/walkthrough.tsx) */
+.easy { --violet-deep: #7c3aed; width: min(1120px, 100% - 40px); margin-inline: auto; padding-block: clamp(56px, 8vw, 104px); font-size: 17px; line-height: 1.6; scroll-margin-top: 84px; }
+.easy :is(h2, h3, p, ul, ol, table) { margin: 0; padding: 0; }
+.easy :is(ul, ol) { list-style: none; }
+.easy h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); font-weight: 640; letter-spacing: -.045em; line-height: 1.1; }
+.easy h3 { font-size: 1.25rem; font-weight: 640; letter-spacing: -.015em; line-height: 1.35; text-wrap: balance; }
+.easy .button { min-height: 50px; border: 0; }
+.easy-link { color: var(--lavender); text-decoration: underline; text-underline-offset: 4px; }
+.easy-link:hover { color: var(--white); }
+.easy-band { width: min(1280px, 100% - 24px); padding: clamp(28px, 4vw, 44px) clamp(14px, 5vw, 80px); border-radius: 32px; background: var(--violet-deep); }
+.easy-band h2 { text-align: center; }
+.easy .note { max-width: 78ch; margin: 18px auto 0; color: #f0e8ff; font-size: .92rem; text-align: center; }
+.easy .demo-questions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-block: 22px 20px; }
+.easy .demo-questions button { min-height: 46px; padding: 9px 20px; border: 1px solid rgba(255, 255, 255, .55); border-radius: 999px; background: transparent; transition: background .18s; }
+.easy .demo-questions button:hover { background: rgba(255, 255, 255, .16); }
+.easy .demo-questions button[aria-pressed="true"] { border-color: var(--white); background: var(--white); color: #1b1026; font-weight: 600; }
+.easy .demo-window { overflow: hidden; border-radius: 22px; background: #121015; }
+.easy .demo-steps { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); }
+.easy .demo-steps button { display: flex; width: 100%; min-height: 58px; align-items: center; justify-content: center; gap: 10px; padding: 8px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--muted); font-size: .98rem; }
+.easy .demo-steps button:focus-visible { outline-offset: -4px; }
+.easy .demo-steps span { display: grid; width: 26px; height: 26px; flex: none; place-items: center; border: 1px solid currentColor; border-radius: 50%; font-size: .85rem; }
+.easy .demo-steps [aria-current] { border-bottom-color: var(--lavender); color: var(--white); font-weight: 600; }
+.easy .demo-steps [data-done] span { border-color: var(--green); color: var(--green); }
+.easy .demo-files { display: grid; align-items: start; gap: 14px; padding: 18px; }
+.easy .sheet { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+.easy .sheet table { width: 100%; border-collapse: collapse; font-size: .93rem; }
+.easy .sheet caption { padding: 12px 14px; font-weight: 600; text-align: left; }
+.easy .sheet th, .easy .sheet td { padding: 7px; border-top: 1px solid var(--line); text-align: left; white-space: nowrap; }
+.easy .sheet th { color: var(--muted); font-weight: 500; }
+.easy .sheet :is(th, td):first-child { padding-left: 14px; }
+.easy .sheet :is(th, td):last-child { padding-right: 14px; text-align: right; font-variant-numeric: tabular-nums; }
+.easy .sheet td:nth-child(3) { width: 100%; white-space: normal; }
+.easy .sheet tfoot td { font-weight: 650; }
+.easy .sheet tbody td { transition: background .3s; }
+.easy .is-found td { background: rgba(234, 192, 120, .22); color: #ffe9c2; font-weight: 600; }
+.easy .demo-reply { display: grid; min-height: 250px; align-items: start; padding: 6px 22px 26px; }
+.easy .demo-pane { display: grid; justify-items: start; gap: 16px; animation: appear .3s ease-out; }
+.easy .demo-lead { font-size: clamp(1.15rem, 2vw, 1.4rem); font-weight: 560; line-height: 1.4; }
+.easy .demo-lead .ok { color: var(--green); }
+.easy .causes { display: grid; width: 100%; gap: 8px; }
+.easy .causes li { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 11px 14px; border-radius: 12px; background: rgba(234, 192, 120, .13); }
+.easy .causes b { color: var(--amber); }
+.easy .causes span { grid-row: 2; }
+.easy .causes strong { grid-row: 1 / 3; grid-column: 2; align-self: center; font-variant-numeric: tabular-nums; }
+.easy .ticks { display: grid; gap: 8px; }
+.easy .ticks li { position: relative; padding-left: 28px; }
+.easy .ticks li::before { position: absolute; top: .42em; left: 4px; width: 13px; height: 7px; border: solid var(--green); border-width: 0 0 2.5px 2.5px; content: ""; transform: rotate(-45deg); }
+@keyframes appear { from { opacity: 0; transform: translateY(6px); } }
+
+.easy .situations { display: grid; margin-top: 36px; border-bottom: 1px solid var(--line); }
+.easy .situations li { display: grid; gap: 8px; padding-block: 24px; border-top: 1px solid var(--line); }
+.easy .situations p { color: var(--soft); }
+.easy .situations .easy-link { justify-self: start; }
+
+.easy .use-steps { display: grid; gap: 26px; margin-top: 36px; counter-reset: step; }
+.easy .use-steps li { position: relative; padding-left: 56px; counter-increment: step; }
+.easy .use-steps li::before { position: absolute; top: -4px; left: 0; display: grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: var(--violet-deep); content: counter(step); font-weight: 650; }
+.easy .use-steps p { margin-top: 6px; color: var(--soft); }
+.easy .walkthrough { position: relative; margin-top: 44px; }
+.easy .walkthrough img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 22px; }
+.easy .walkthrough button { min-height: 44px; margin-top: 12px; padding: 6px 22px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); font-size: .95rem; }
+.easy .walkthrough button:hover { background: var(--panel-high); }
+
+@media (min-width: 800px) {
+  .easy .demo-files { grid-template-columns: 1fr 1fr; padding: 22px; }
+  .easy .demo-reply { padding: 6px 28px 30px; }
+  .easy .causes li { grid-template-columns: 11em 1fr auto; align-items: center; }
+  .easy .causes span { grid-row: 1; grid-column: 2; }
+  .easy .causes strong { grid-row: 1; grid-column: 3; }
+  .easy .situations li { grid-template-columns: 1.15fr 1fr 9em; align-items: baseline; gap: 32px; }
+  .easy .situations .easy-link { justify-self: end; }
+  .easy .use-steps { grid-template-columns: repeat(3, 1fr); gap: 34px; }
+}
+
+@media (max-width: 799px) {
+  .easy { font-size: 16px; }
+  .easy .demo-steps button { flex-direction: column; gap: 4px; min-height: 68px; font-size: .88rem; }
+  .easy .demo-files { padding: 12px; }
+  .easy .sheet table { font-size: .86rem; }
+  .easy .sheet :is(th, td) { padding-inline: 5px; }
+  .easy .demo-reply { padding-inline: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .easy *, .easy *::before { animation: none; transition: none; }
+}
+
+/* Room kept for the full review while it downloads, so the page does not jump */
+.full-review { min-height: 771px; }
