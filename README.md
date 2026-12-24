@@ -15,10 +15,13 @@ A finance reader should be able to see what Fskill does, and decide whether to t
 | **Pick a question. See the answer.** | A demo with three everyday questions. Two clicks lead from the files to the rows behind the difference and a tested fix. |
 | **Sound familiar?** | Six situations in the words a finance team uses, each with an example. |
 | **How to use it** | Three steps and a 22-second animation. |
-| **Why not just upload the Excel to a chat?** | A plain AI chat and Fskill on the same 12 test cases, including what Fskill does worse: time and AI usage. |
-| **Can you trust it?** | Six straight answers about accuracy, real use, safety, data, cost and limits. |
-| **Keep the tools you have** | What Fskill adds to Claude for Excel, Copilot in Excel, the Finance & Accounting plugin and Power Query. |
-| **Add it to your agent** | A message to paste, one command, or a zip for ChatGPT and the Claude apps. The newest release is shown below it. |
+| **Watch a full review** | A playable copy of a whole review: question, source rows, checks and approval, on desktop and on a phone. |
+| **What you can check** | Four finance jobs, each with an animated example. |
+| **From difference to approval** | The five steps of a review, one by one. |
+| **Why not just upload the Excel to a chat?** | A plain AI chat and Fskill side by side, with the measured rows marked. |
+| **Can you trust the result?** | Seven straight answers about accuracy, real use, safety, data, cost and limits. |
+| **Works with the tools you already use** | What Fskill adds to Claude for Excel, Copilot in Excel, the Finance & Accounting plugin and Power Query, each with an animation. |
+| **Choose how to install** | A message to paste, one command, the installer, or a zip for ChatGPT and the Claude apps. |
 
 Each case also has its own page under `/features/<slug>/`: `source-records`, `missing-transaction`, `verification`, `correction-review`, `approval`, `month-end-close`, `workbook-migration` and `duplicate-sale`.
 
@@ -67,16 +70,21 @@ If GitHub cannot be reached, the committed files are kept and the build carries 
 | Path | What it holds |
 |---|---|
 | `app/page.tsx` | The home page: all sections and their copy |
-| `app/demo.tsx`, `app/demo-data.ts` | The demo and its three made-up cases |
-| `app/walkthrough.tsx`, `app/install.tsx`, `app/latest.tsx` | The other interactive parts: the animation, the install choices and the newest release |
-| `app/chrome.tsx`, `app/link.tsx` | Header, footer and links |
+| `app/easy.tsx`, `app/easy.css` | The easy way in: demo, everyday situations and how to use it |
+| `app/demo.tsx`, `app/demo-data.ts` | The easy demo and its three made-up cases |
+| `app/full-review.tsx`, `app/desktop-demo.tsx`, `app/mobile-demo.tsx`, `app/demo-scenarios.ts` | The full review. It downloads when a visitor comes near it. |
+| `app/review-map.tsx`, `app/trust-sections.tsx` | The five review steps, comparisons and trust answers |
+| `app/motion-engine.tsx`, `app/motion-features.ts`, `app/motion-presentation.tsx` | The animation engine, loaded after the page itself, and the shared text animations |
+| `app/walkthrough.tsx` | The how-to-use animation with its Play and Stop button |
+| `app/site-header.tsx`, `app/link.tsx`, `app/install-link.tsx` | Header and links |
 | `app/features/` | The `/features/<slug>/` case pages |
-| `app/globals.css` | All styles and colour tokens |
+| `app/globals.css` | Colour tokens and the styles of all other sections |
 | `public/demo/` | The how-to-use animation, drawn by `tools/demos/mulai.py` in the Fskill repository, in two sizes with a still image each |
+| `public/alternatives/` | The four tool animations, drawn by `tools/demos/alternatif.py` in the Fskill repository |
 | `scripts/` | The prebuild data scripts |
 | `.github/workflows/pages.yml` | The GitHub Pages deploy |
 
-Built with Next.js (static export) and React. There are no other runtime libraries, to keep the page light.
+Built with Next.js (static export), React, [Motion](https://motion.dev) for the animations, Lenis for smooth scrolling and Phosphor icons. Visitors who ask their system for less motion get a still page.
 
 ## Deployment
 

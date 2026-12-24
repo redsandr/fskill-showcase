@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { withBase } from "./link";
 
-const base = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/demo/how-to-use`;
+const base = withBase("/demo/how-to-use");
 const alt = "How to use fskill in four steps: what you can ask, the install command, a question in plain words with two Excel files, and the answer with its rows and a tested fix.";
 
 // The animation downloads only when it comes into view, and never on its own for visitors who prefer less motion.

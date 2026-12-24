@@ -67,7 +67,7 @@ export function Demo() {
           {step === 0 && (
             <div key="files" className="demo-pane">
               <p className="demo-lead">These two files are <strong>{rp(gap)}</strong> apart. Can you spot why?</p>
-              <button type="button" className="button" onClick={() => setStep(1)}>Ask fskill</button>
+              <button type="button" className="button button-light" onClick={() => setStep(1)}>Ask fskill</button>
             </div>
           )}
           {step === 1 && (
@@ -78,7 +78,7 @@ export function Demo() {
                   <li key={cause.where}><b>{cause.where}</b><span>{cause.what}</span><strong>{rp(cause.amount)}</strong></li>
                 ))}
               </ul>
-              <button type="button" className="button" onClick={() => setStep(2)}>Test the fix</button>
+              <button type="button" className="button button-light" onClick={() => setStep(2)}>Test the fix</button>
             </div>
           )}
           {step === 2 && (
@@ -88,7 +88,7 @@ export function Demo() {
                 {item.fix.map((line) => <li key={line}>{line}</li>)}
                 <li>Your original files have not changed. You decide what happens next.</li>
               </ul>
-              <button type="button" className="button" onClick={() => ask((index + 1) % questions.length)}>Try another question</button>
+              <button type="button" className="button button-light" onClick={() => ask((index + 1) % questions.length)}>Try another question</button>
             </div>
           )}
         </div>
