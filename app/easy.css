@@ -42,6 +42,9 @@
 .easy .causes b { color: var(--amber); }
 .easy .causes span { grid-row: 2; }
 .easy .causes strong { grid-row: 1 / 3; grid-column: 2; align-self: center; font-variant-numeric: tabular-nums; }
+.easy .demo-next { display: flex; flex-wrap: wrap; gap: 10px; }
+.easy .demo-quiet { border: 1px solid rgba(255, 255, 255, .34); background: transparent; color: var(--white); }
+.easy .demo-quiet:hover { background: rgba(255, 255, 255, .1); }
 .easy .ticks { display: grid; gap: 8px; }
 .easy .ticks li { position: relative; padding-left: 28px; }
 .easy .ticks li::before { position: absolute; top: .42em; left: 4px; width: 13px; height: 7px; border: solid var(--green); border-width: 0 0 2.5px 2.5px; content: ""; transform: rotate(-45deg); }
@@ -87,3 +90,19 @@
 
 /* Room kept for the full review while it downloads, so the page does not jump */
 .full-review { min-height: 771px; }
+
+/* The way into the detailed sections, after the install section */
+.easy .more-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.easy .more-links a { display: inline-flex; min-height: 46px; align-items: center; padding: 9px 18px; border: 1px solid var(--line); border-radius: 999px; color: var(--white); text-decoration: none; }
+.easy .more-links a:hover { border-color: var(--lavender); }
+.easy .more-lead { max-width: 60ch; margin-top: 12px; color: var(--muted); }
+#more { padding-bottom: 0; }
+
+/* Install choices by app: five in one row, or two per row on a phone */
+.install-picker > .agent-options.app-options:first-child { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.install-picker .way-options { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.install-picker .way-options button { min-height: 44px; padding: 0 2px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: #cfc4dc; font-size: .95rem; cursor: pointer; }
+.install-picker .way-options button:hover { color: #fff; }
+.install-picker .way-options button[aria-pressed="true"] { border-bottom-color: #c5a4ff; color: #fff; }
+.install-picker .way-options button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (max-width: 899px) { .install-picker > .agent-options.app-options:first-child { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

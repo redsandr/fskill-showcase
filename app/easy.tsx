@@ -78,3 +78,25 @@ export function HowToUse() {
     </section>
   );
 }
+
+const details = [
+  ["Finance workflows", "#stories"],
+  ["The five review steps", "#workflow"],
+  ["What you get back", "#outputs"],
+  ["By hand or with fskill", "#compare"],
+  ["With Excel, Copilot and Power Query", "#alternatives"],
+  ["Who it is for", "#teams"],
+  ["What's new", "#whats-new"],
+] as const;
+
+export function MoreDetail() {
+  return (
+    <section className="easy" id="more" aria-labelledby="more-title">
+      <MotionText as="h2" id="more-title" mode="words">Want to know more?</MotionText>
+      <p className="more-lead">You have seen the main points. The rest of the page goes into detail.</p>
+      <nav className="more-links" aria-label="Detailed sections">
+        {details.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
+      </nav>
+    </section>
+  );
+}

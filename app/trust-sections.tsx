@@ -68,7 +68,9 @@ export function WhyNotJustChat() {
       </Reveal>
       <p className="trust-footnote">
         "Measured" rows: the same 12 cases, run once with and once without Fskill on Claude Haiku, before version 2.0. A small test, graded by the author.{" "}
-        <SourceLink href={blob("docs/evidence-and-cost.md")}>See the full test</SourceLink>
+        Version 2.2.1 has not been compared with a plain chat yet. Against 2.2.0, on nine made-up cases, 9 of 9 evidence sheets passed instead of 3 of 9, and each case took about 14% longer.{" "}
+        <SourceLink href={blob("docs/evidence-and-cost.md")}>See the full test</SourceLink>{" "}
+        <SourceLink href={blob("evals/RESULTS.md")}>See the 2.2.1 results</SourceLink>
       </p>
     </section>
   );

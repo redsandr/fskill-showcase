@@ -22,6 +22,8 @@ export function parseRelease(release) {
     url: release.html_url ?? "https://github.com/redsandr/fskill/releases/latest",
     headline: headline.replace(/[*`]/g, ""),
     highlights,
+    // the ZIP for ChatGPT and the Claude apps; without one, the release page
+    zip: release.assets?.find((asset) => /^fskill-[\d.]+\.zip$/.test(asset.name))?.browser_download_url ?? release.html_url ?? "https://github.com/redsandr/fskill/releases/latest",
     publishedAt: release.published_at ?? "",
   };
 }
