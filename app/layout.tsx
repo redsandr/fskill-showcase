@@ -1,8 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import "lenis/dist/lenis.css";
-import { ShowcaseInteractions } from "./showcase-interactions";
-import { ScrollProgress } from "./scroll-progress";
 import { SITE_URL } from "./site";
 
 const title = "fskill — Traceable finance checks for AI agents";
@@ -43,7 +40,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteData) }} />
-        <ShowcaseInteractions /><ScrollProgress />{children}
+        {children}
       </body>
     </html>
   );

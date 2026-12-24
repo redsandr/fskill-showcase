@@ -12,25 +12,20 @@ A finance reader should be able to see what Fskill does, and decide whether to t
 
 | Section | What a visitor gets |
 |---|---|
-| **Try Fskill in action** | A full review they can play in the browser. It follows three cases (workbook comparison, petty cash, duplicate sale) from the question to the source rows, the checks, the preview and the operator-applied correction with its receipt. |
-| **Why not just upload the Excel to a chat?** | A plain AI chat and Fskill compared, row by row. Each measured row links to the test behind it. |
-| **Works with the tools you already use** | Claude for Excel, Copilot in Excel, the Finance & Accounting plugin and Power Query. Each has an animation of it working together with Fskill. |
-| **What's new** | The three newest Fskill releases, read from GitHub at build time. |
-| **Workflow and case map** | The steps of a review, and the finance jobs Fskill covers. |
-| **Manual vs Fskill** | The same review done by hand and with Fskill. Time saved has not been measured yet, and the site says so. |
-| **Reliability** | Pooled evaluation results, the test suite, and where to read the raw runs. |
-| **Install** | Four ways in: a message to paste to your agent, `npx skills add`, the Python installer, or a zip. |
+| **Pick a question. See the answer.** | A demo with three everyday questions. Two clicks lead from the files to the rows behind the difference and a tested fix. |
+| **Sound familiar?** | Six situations in the words a finance team uses, each with an example. |
+| **How to use it** | Three steps and a 22-second animation. |
+| **Why not just upload the Excel to a chat?** | A plain AI chat and Fskill on the same 12 test cases, including what Fskill does worse: time and AI usage. |
+| **Can you trust it?** | Six straight answers about accuracy, real use, safety, data, cost and limits. |
+| **Keep the tools you have** | What Fskill adds to Claude for Excel, Copilot in Excel, the Finance & Accounting plugin and Power Query. |
+| **Add it to your agent** | A message to paste, one command, or a zip for ChatGPT and the Claude apps. The newest release is shown below it. |
 
 Each case also has its own page under `/features/<slug>/`: `source-records`, `missing-transaction`, `verification`, `correction-review`, `approval`, `month-end-close`, `workbook-migration` and `duplicate-sale`.
 
 <table>
   <tr>
-    <td width="50%"><img src=".github/readme/demo.webp" alt="The in-browser demo after a correction is applied with a receipt"></td>
-    <td width="50%"><img src=".github/readme/difference.webp" alt="Comparison table of a plain AI chat and Fskill"></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src=".github/readme/alternatives.webp" alt="Table of other spreadsheet tools and where Fskill fits in"></td>
-    <td width="50%" align="center"><img src=".github/readme/mobile.webp" alt="The home page on a phone" width="190"></td>
+    <td width="68%"><img src=".github/readme/demo.webp" alt="The demo: two small tables with the rows behind the difference marked, and the answer below them"></td>
+    <td width="32%" align="center"><img src=".github/readme/mobile.webp" alt="The home page on a phone"></td>
   </tr>
 </table>
 
@@ -59,9 +54,10 @@ To build the static site into `out/`:
 npm run build
 ```
 
-Before each build, `prebuild` runs two scripts that read from the Fskill repository on GitHub:
+Before each build, `prebuild` runs three scripts:
 
-- `scripts/fetch-release.mjs` writes the three newest releases to `app/releases.json` and `app/latest-release.json`.
+- `scripts/check-demo.mjs` stops the build when the made-up numbers of the demo do not add up.
+- `scripts/fetch-release.mjs` reads the Fskill repository on GitHub and writes the three newest releases to `app/releases.json` and `app/latest-release.json`.
 - `scripts/fetch-agents.mjs` writes the agents the installer supports to `app/install-agents.json`.
 
 If GitHub cannot be reached, the committed files are kept and the build carries on. Set `GITHUB_TOKEN` to avoid the API rate limit.
@@ -70,16 +66,17 @@ If GitHub cannot be reached, the committed files are kept and the build carries 
 
 | Path | What it holds |
 |---|---|
-| `app/page.tsx` | The home page: section order, navigation, install methods |
-| `app/finance-conversation.tsx`, `app/mobile-demo.tsx`, `app/demo-scenarios.ts` | The playable demo, on desktop and mobile, and its three cases |
-| `app/trust-sections.tsx` | Why not just chat, other tools, manual vs Fskill, reliability |
+| `app/page.tsx` | The home page: all sections and their copy |
+| `app/demo.tsx`, `app/demo-data.ts` | The demo and its three made-up cases |
+| `app/walkthrough.tsx`, `app/install.tsx`, `app/latest.tsx` | The other interactive parts: the animation, the install choices and the newest release |
+| `app/chrome.tsx`, `app/link.tsx` | Header, footer and links |
 | `app/features/` | The `/features/<slug>/` case pages |
 | `app/globals.css` | All styles and colour tokens |
-| `public/alternatives/` | The four tool-plus-Fskill animations, made by `tools/demos/alternatif.py` in the Fskill repository |
+| `public/demo/` | The how-to-use animation, drawn by `tools/demos/mulai.py` in the Fskill repository, in two sizes with a still image each |
 | `scripts/` | The prebuild data scripts |
 | `.github/workflows/pages.yml` | The GitHub Pages deploy |
 
-Built with Next.js (static export), React, [Motion](https://motion.dev), [Lenis](https://lenis.darkroom.engineering) and [Phosphor Icons](https://phosphoricons.com).
+Built with Next.js (static export) and React. There are no other runtime libraries, to keep the page light.
 
 ## Deployment
 

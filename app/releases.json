@@ -1,5 +1,27 @@
 [
   {
+    "version": "v2.2.1",
+    "url": "https://github.com/redsandr/fskill/releases/tag/v2.2.1",
+    "headline": "fskill 2.2.1 gives replies you can scan, suspects fewer valid entries, and lets evidence sheets be finished.",
+    "highlights": [
+      "Replies you can scan",
+      "Fewer wrong duplicate suspicions",
+      "Evidence sheets that can be finished"
+    ],
+    "publishedAt": "2026-12-24T18:22:00Z"
+  },
+  {
+    "version": "v2.2.0",
+    "url": "https://github.com/redsandr/fskill/releases/tag/v2.2.0",
+    "headline": "fskill 2.2 reads large files faster and keeps plans honest about what is done.",
+    "highlights": [
+      "Faster reads on large files",
+      "Shorter summaries and batched checks",
+      "Stricter plans"
+    ],
+    "publishedAt": "2026-12-20T11:36:53Z"
+  },
+  {
     "version": "v2.1.0",
     "url": "https://github.com/redsandr/fskill/releases/tag/v2.1.0",
     "headline": "fskill 2.1 makes the evidence sheet part of every job and asks for missing facts without holding work back.",
@@ -9,19 +31,5 @@
       "Two candidate routes"
     ],
     "publishedAt": "2026-12-19T13:47:59Z"
-  },
-  {
-    "version": "v2.0.0",
-    "url": "https://github.com/redsandr/fskill/releases/tag/v2.0.0",
-    "headline": "fskill 2.0 separates workbook reading, Askboss plan management, and formula and VBA inspection while keeping the fcheck.py entry point.",
-    "highlights": [],
-    "publishedAt": "2026-12-05T12:12:03Z"
-  },
-  {
-    "version": "v1.4.0",
-    "url": "https://github.com/redsandr/fskill/releases/tag/v1.4.0",
-    "headline": "Evidence sheets refuse a proposal that has no preview and approval code, and every output can go to one folder.",
-    "highlights": [],
-    "publishedAt": "2026-12-05T11:33:47Z"
   }
 ]
