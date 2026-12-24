@@ -88,7 +88,11 @@ export function Demo() {
                 {item.fix.map((line) => <li key={line}>{line}</li>)}
                 <li>Your original files have not changed. You decide what happens next.</li>
               </ul>
-              <button type="button" className="button button-light" onClick={() => ask((index + 1) % questions.length)}>Try another question</button>
+              <div className="demo-next">
+                <a className="button button-light" href="#install">Install fskill for free</a>
+                <button type="button" className="button demo-quiet" onClick={() => ask((index + 1) % questions.length)}>Try another question</button>
+                <a className="button demo-quiet" href="#review">Watch a full review</a>
+              </div>
             </div>
           )}
         </div>

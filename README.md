@@ -16,12 +16,13 @@ A finance reader should be able to see what Fskill does, and decide whether to t
 | **Sound familiar?** | Six situations in the words a finance team uses, each with an example. |
 | **How to use it** | Three steps and a 22-second animation. |
 | **Watch a full review** | A playable copy of a whole review: question, source rows, checks and approval, on desktop and on a phone. |
-| **What you can check** | Four finance jobs, each with an animated example. |
-| **From difference to approval** | The five steps of a review, one by one. |
 | **Why not just upload the Excel to a chat?** | A plain AI chat and Fskill side by side, with the measured rows marked. |
 | **Can you trust the result?** | Seven straight answers about accuracy, real use, safety, data, cost and limits. |
+| **Which app do you use?** | Install steps for ChatGPT, Claude, Claude Code, Codex or another agent: a ZIP, a message to paste, or a command. |
+| **Want to know more?** | The way into the detailed sections below it. The main points come first, up to the install steps. |
+| **What you can check** | Four finance jobs, each with an animated example. |
+| **From difference to approval** | The five steps of a review, one by one. |
 | **Works with the tools you already use** | What Fskill adds to Claude for Excel, Copilot in Excel, the Finance & Accounting plugin and Power Query, each with an animation. |
-| **Choose how to install** | A message to paste, one command, the installer, or a zip for ChatGPT and the Claude apps. |
 
 Each case also has its own page under `/features/<slug>/`: `source-records`, `missing-transaction`, `verification`, `correction-review`, `approval`, `month-end-close`, `workbook-migration` and `duplicate-sale`.
 

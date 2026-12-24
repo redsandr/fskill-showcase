@@ -11,12 +11,13 @@ import { BrandLink, HeroAtmosphere, MotionText } from "./motion-presentation";
 import { SiteHeader } from "./site-header";
 import { InstallLink } from "./install-link";
 import { FinanceCaseMap } from "./review-map";
-import { EasyDemo, HowToUse, Situations } from "./easy";
+import { EasyDemo, HowToUse, MoreDetail, Situations } from "./easy";
 import { HeroObject } from "./hero-object";
 import { TypingAnimation } from "../components/ui/typing-animation";
 import { useEffect, useRef, useState } from "react";
 import { bakedRelease, bakedReleases, fetchRecentReleases, type LatestRelease } from "./latest-release";
 import installAgents from "./install-agents.json";
+import latestRelease from "./latest-release.json";
 import type { FocusEvent, PointerEvent, ReactNode } from "react";
 
 type StoryKind = "trace" | "askboss" | "migration" | "duplicate";
@@ -65,14 +66,7 @@ const stories: readonly Story[] = [
 ];
 
 // Read from fskill's installer at build time (scripts/fetch-agents.mjs), so new agents appear on their own.
-const featuredAgents = ["claude-code", "codex", "antigravity"];
-const installOptions = installAgents.map((item) => ({
-  id: item.id,
-  label: item.label,
-  description: `Install the skill for ${item.label}.`,
-  featured: featuredAgents.includes(item.id),
-})).sort((a, b) => Number(b.featured) - Number(a.featured) || featuredAgents.indexOf(a.id) - featuredAgents.indexOf(b.id));
-type InstallAgent = string;
+const installOptions = installAgents;
 
 function FloatingNavigation() {
   const linksRef = useRef<HTMLDivElement>(null);
@@ -198,7 +192,7 @@ function WhatsNew() {
   const newest = releases[0] ?? bakedRelease;
   const detail = newest.highlights.length ? newest.highlights.join(". ") + "." : "Read what changed in this release.";
   return (
-    <section className="whats-new" aria-label="What's new in Fskill">
+    <section className="whats-new" id="whats-new" aria-label="What's new in Fskill">
       <div className="release-marker"><span>WHAT’S NEW</span></div>
       <motion.div key={newest.version} className="release-copy" whileInView={reduced ? undefined : { x: [-7, 0] }} viewport={{ once: true }} transition={{ duration: .4 }}>
         <ol className="release-list">
@@ -411,42 +405,48 @@ function WorkflowExplorer() {
   );
 }
 
-const askMessage = "Install the fskill finance skill for yourself from https://github.com/redsandr/fskill. If Node.js is available, run: npx skills add redsandr/fskill -g -a followed by your own agent id, such as claude-code or codex. Otherwise clone the repository and run: python tools/install.py with this agent's name. Then make sure Python 3.10 or newer and openpyxl are installed, install openpyxl if it is missing, and tell me in one sentence when fskill is ready.";
+const releaseZip = latestRelease.zip;
+const firstAsk = "Use fskill to reconcile these. Where do they differ?";
 
-const installMethods = [
-  { id: "ask", label: "Ask your agent", description: "Easiest. Paste one message and your agent does the rest." },
-  { id: "npx", label: "npx", description: "One command. Needs Node.js." },
-  { id: "installer", label: "Installer", description: "Python installer. Easy to update later." },
-  { id: "zip", label: "ZIP upload", description: "No terminal. For ChatGPT and the Claude apps." },
+// The visitor picks the app they already use; the ways to install follow from it.
+const installApps = [
+  { id: "chatgpt", label: "ChatGPT", zip: ["In ChatGPT, open Skills, choose Create, then Upload from your computer.", "Turn on code execution, so the Excel checks can run."] },
+  { id: "claude", label: "Claude", zip: ["In the Claude app, open Settings, Capabilities, Skills, and upload the ZIP.", "Turn on code execution, so the Excel checks can run."] },
+  { id: "claude-code", label: "Claude Code" },
+  { id: "codex", label: "Codex" },
+  { id: "other", label: "Other agent" },
 ] as const;
-type InstallMethod = (typeof installMethods)[number]["id"];
+type InstallApp = (typeof installApps)[number]["id"];
+
+const installWays = [
+  { id: "ask", label: "Paste a message", note: "Your agent asks before running each command." },
+  { id: "npx", label: "npx command", note: "Needs Node.js. Excel checks also need Python 3.10+ and openpyxl." },
+  { id: "installer", label: "Python installer", note: "Needs Python 3.10+ and Git. For Excel files, also openpyxl. Easy to update later." },
+] as const;
+type InstallWay = (typeof installWays)[number]["id"];
+
+/** The text to copy. Without an agent id the commands ask for it or list the choices. */
+function installText(way: InstallWay, agent: string) {
+  if (way === "npx") return `npx skills add redsandr/fskill -g${agent ? ` -a ${agent}` : ""}`;
+  if (way === "installer") return `git clone https://github.com/redsandr/fskill.git\ncd fskill\npython tools/install.py ${agent || "--list"}`;
+  const npx = agent ? `npx skills add redsandr/fskill -g -a ${agent}` : "npx skills add redsandr/fskill -g -a followed by your own agent id";
+  const python = agent ? `python tools/install.py ${agent}` : "python tools/install.py with this agent's name";
+  return `Install the fskill finance skill for yourself from https://github.com/redsandr/fskill. If Node.js is available, run: ${npx}. Otherwise clone the repository and run: ${python}. Then make sure Python 3.10 or newer and openpyxl are installed, install openpyxl if it is missing, and tell me in one sentence when fskill is ready.`;
+}
 
 function InstallSection() {
   const reduced = useReducedMotion();
-  const [method, setMethod] = useState<InstallMethod>("ask");
-  const [agent, setAgent] = useState<InstallAgent>("claude-code");
-  const [moreAgents, setMoreAgents] = useState(false);
+  const [app, setApp] = useState<InstallApp>("chatgpt");
+  const [way, setWay] = useState<InstallWay>("ask");
+  const [otherAgent, setOtherAgent] = useState("");
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "unavailable">("idle");
-  const selectedOption = installOptions.find((option) => option.id === agent) ?? installOptions[0];
-  const selectedMethod = installMethods.find((item) => item.id === method) ?? installMethods[0];
-  const commands =
-    method === "ask"
-      ? askMessage
-      : method === "npx"
-      ? `npx skills add redsandr/fskill -a ${agent} -g`
-      : `git clone https://github.com/redsandr/fskill.git\ncd fskill\npython tools/install.py ${agent}`;
-  const requirements =
-    method === "ask"
-      ? "Your agent asks before running each command."
-      : method === "npx"
-      ? "Needs Node.js. Excel checks also need Python 3.10+ and openpyxl."
-      : method === "installer"
-        ? "Needs Python 3.10+. For Excel files, also openpyxl."
-        : "Turn on code execution so the Excel checks can run.";
+  const selected = installApps.find((item) => item.id === app) ?? installApps[0];
+  const selectedWay = installWays.find((item) => item.id === way) ?? installWays[0];
+  const text = installText(way, app === "other" ? otherAgent : app);
 
-  async function copyCommands() {
+  async function copyText() {
     try {
-      await navigator.clipboard.writeText(commands);
+      await navigator.clipboard.writeText(text);
       setCopyStatus("copied");
     } catch {
       setCopyStatus("unavailable");
@@ -456,64 +456,53 @@ function InstallSection() {
   return (
     <section className="install-section" id="install" aria-labelledby="install-title">
       <div className="install-copy">
-        <MotionText as="h2" id="install-title" mode="words">Choose how to install.</MotionText>
-        <MotionText as="p" mode="glide" delay={.14}>Free and open source (MIT licence). Not technical? Pick Ask your agent and paste one message. Using ChatGPT or the Claude apps? Pick ZIP upload.</MotionText>
+        <MotionText as="h2" id="install-title" mode="words">Which app do you use?</MotionText>
+        <MotionText as="p" mode="glide" delay={.14}>Pick it and follow the steps. Fskill is free and open source (MIT licence).</MotionText>
       </div>
       <div className="install-picker">
-        <div className="agent-options" role="group" aria-label="Install method">
-          {installMethods.map((item) => (
-            <button type="button" key={item.id} aria-pressed={method === item.id} aria-controls="install-instructions" className={method === item.id ? "agent-option is-active" : "agent-option"} onClick={() => { setMethod(item.id); setCopyStatus("idle"); }}>
-              {method === item.id && <motion.span aria-hidden="true" className="agent-highlight" layoutId={reduced ? undefined : "selected-install-method"} initial={false} transition={{ type: "spring", stiffness: 360, damping: 34 }} />}
+        <div className="agent-options app-options" role="group" aria-label="Which app do you use?">
+          {installApps.map((item) => (
+            <button type="button" key={item.id} aria-pressed={app === item.id} aria-controls="install-instructions" className={app === item.id ? "agent-option is-active" : "agent-option"} onClick={() => { setApp(item.id); setCopyStatus("idle"); }}>
+              {app === item.id && <motion.span aria-hidden="true" className="agent-highlight" layoutId={reduced ? undefined : "selected-install-app"} initial={false} transition={{ type: "spring", stiffness: 360, damping: 34 }} />}
               <span className="agent-label">{item.label}</span>
             </button>
           ))}
         </div>
-        {method !== "zip" && method !== "ask" && (
-          <>
-            <div id="agent-options" className="agent-options" role="group" aria-label="Choose an AI agent">
-              {installOptions.filter((option) => option.featured || option.id === agent).map((option) => <button type="button" key={option.id} aria-pressed={agent === option.id} className={agent === option.id ? "agent-option is-active" : "agent-option"} onClick={() => { setAgent(option.id); setCopyStatus("idle"); }}>{agent === option.id && <motion.span aria-hidden="true" className="agent-highlight" layoutId={reduced ? undefined : "selected-install-agent"} initial={false} transition={{ type: "spring", stiffness: 360, damping: 34 }} />}<span className="agent-label">{option.label}</span></button>)}
-            </div>
-            {moreAgents && (
-              <label className="agent-select-label">
-                <span>All {installOptions.length} agents</span>
-                <select className="agent-select" value={agent} onChange={(event) => { setAgent(event.target.value); setCopyStatus("idle"); }}>
-                  {installOptions.map((option) => <option key={option.id} value={option.id}>{option.label}</option>)}
-                </select>
-              </label>
-            )}
-            <button className="more-agents" type="button" aria-expanded={moreAgents} onClick={() => setMoreAgents((open) => !open)}>{moreAgents ? "Hide the agent list" : "More agents"}</button>
-          </>
-        )}
-        <motion.div key={method + agent} initial={reduced ? false : { opacity: .6, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduced ? 0 : .2 }} className="install-instructions" id="install-instructions" role="region" aria-label={`${selectedMethod.label} installation instructions`}>
-          {method === "ask" ? (
+        <motion.div key={app + way} initial={reduced ? false : { opacity: .6, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduced ? 0 : .2 }} className="install-instructions" id="install-instructions" role="region" aria-label={`How to install in ${selected.label}`}>
+          {"zip" in selected ? (
             <>
-              <div className="install-instructions-head"><strong>Ask your agent</strong><span>{selectedMethod.description}</span></div>
+              <div className="install-instructions-head"><strong>{selected.label}</strong><span>No terminal needed.</span></div>
               <ol className="zip-steps">
-                <li>Copy the message and paste it into your agent.</li>
-                <li>Approve the commands it asks to run. It tells you when it's ready.</li>
-                <li>Restart the agent. Give it a copy of a ledger and a bank statement, then ask: <code>Use fskill to reconcile these. Where do they differ?</code></li>
+                <li>Download the ZIP. Don&apos;t unpack it.</li>
+                {selected.zip.map((step) => <li key={step}>{step}</li>)}
+                <li>Give it a copy of a ledger and a bank statement, then ask: <code>{firstAsk}</code></li>
               </ol>
-              <pre className="ask-message"><code>{askMessage}</code></pre>
-              <button className="copy-command" type="button" onClick={copyCommands}>{copyStatus === "copied" ? "Copied" : copyStatus === "unavailable" ? "Copy unavailable in this browser" : "Copy the message"}</button>
-            </>
-          ) : method === "zip" ? (
-            <>
-              <div className="install-instructions-head"><strong>ZIP upload</strong><span>{selectedMethod.description}</span></div>
-              <ol className="zip-steps">
-                <li>Download the latest <code>fskill-&lt;version&gt;.zip</code> from the release page.</li>
-                <li>In ChatGPT, open Skills, choose Create, then Upload from your computer.</li>
-                <li>In the Claude apps, open Settings, Capabilities, Skills, and upload the ZIP.</li>
-              </ol>
-              <a className="copy-command zip-release" href="https://github.com/redsandr/fskill/releases/latest" target="_blank" rel="noreferrer">Open the latest release</a>
+              <a className="copy-command zip-release" href={releaseZip}>Download fskill {bakedRelease.version.replace(/^v/, "")} (ZIP)</a>
             </>
           ) : (
             <>
-              <div className="install-instructions-head"><strong>{selectedOption.label}</strong><span>{selectedOption.description}</span></div>
-              <pre><code>{commands}</code></pre>
-              <button className="copy-command" type="button" onClick={copyCommands}>{copyStatus === "copied" ? "Copied" : copyStatus === "unavailable" ? "Copy unavailable in this browser" : "Copy install commands"}</button>
+              <div className="install-instructions-head"><strong>{selected.label}</strong><span>Your agent can install it for you.</span></div>
+              <div className="way-options" role="group" aria-label="How to install">
+                {installWays.map((item) => <button type="button" key={item.id} aria-pressed={way === item.id} onClick={() => { setWay(item.id); setCopyStatus("idle"); }}>{item.label}</button>)}
+              </div>
+              {app === "other" && (
+                <label className="agent-select-label">
+                  <span>Your agent ({installOptions.length} supported)</span>
+                  <select className="agent-select" value={otherAgent} onChange={(event) => { setOtherAgent(event.target.value); setCopyStatus("idle"); }}>
+                    <option value="">Not sure, or not in the list</option>
+                    {installOptions.map((option) => <option key={option.id} value={option.id}>{option.label}</option>)}
+                  </select>
+                </label>
+              )}
+              <pre className={way === "ask" ? "ask-message" : undefined}><code>{text}</code></pre>
+              <button className="copy-command" type="button" onClick={copyText}>{copyStatus === "copied" ? "Copied" : copyStatus === "unavailable" ? "Copy unavailable in this browser" : way === "ask" ? "Copy the message" : "Copy the commands"}</button>
+              <ol className="zip-steps">
+                <li>{way === "ask" ? "Paste the message into your agent and approve the commands it asks to run." : way === "installer" && app === "other" && !otherAgent ? "Run it in a terminal. It lists the agents; run the last line again with yours in place of --list." : "Run it in a terminal."}</li>
+                <li>Restart the agent. Give it a copy of a ledger and a bank statement, then ask: <code>{firstAsk}</code></li>
+              </ol>
+              <p className="install-note install-requirements">{selectedWay.note}</p>
             </>
           )}
-          <p className="install-note install-requirements">{requirements}</p>
         </motion.div>
       </div>
       <a className="install-release-link" href="https://github.com/redsandr/fskill/blob/main/docs/installation.md" target="_blank" rel="noreferrer">Read the installation guide</a>
@@ -597,17 +586,18 @@ export default function Home() {
       <EasyDemo />
       <Situations />
       <HowToUse />
-      <WhatsNew />
       <FullReview />
+      <WhyNotJustChat />
+      <ReliabilitySection />
+      <InstallSection />
+      <MoreDetail />
       <WorkflowExplorer />
       <FinanceCaseMap />
       <OutputsSection />
-      <WhyNotJustChat />
       <ManualVsFskill />
       <AlternativesSection />
-      <ReliabilitySection />
       <FinanceTeams />
-      <InstallSection />
+      <WhatsNew />
       <SiteFooter />
     </main>
   );
